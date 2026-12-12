@@ -285,12 +285,24 @@ body.is-workspace .hub-nav { display: none; }
   height: 38px; padding: 0 12px; border-radius: 10px; gap: 6px; white-space: nowrap;
   display: inline-flex; align-items: center; font-weight: 700;
 }
-.nav-bilingual-btn.is-active, .settings-trigger-btn.is-active {
+.nav-profile-btn {
+  height: 38px; padding: 0 10px 0 6px; border-radius: 10px; gap: 7px; white-space: nowrap;
+  display: inline-flex; align-items: center; font-weight: 700; max-width: 162px;
+}
+.nav-profile-av {
+  width: 24px; height: 24px; border-radius: 7px; display: inline-grid; place-items: center;
+  font-size: 0.7rem; font-weight: 900; color: #fff; flex-shrink: 0; letter-spacing: -.02em;
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+}
+.nav-profile-name {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 108px; font-size: 0.84rem;
+}
+.nav-bilingual-btn.is-active, .settings-trigger-btn.is-active, .nav-profile-btn.is-active {
   background: var(--primary-soft); border-color: var(--primary); color: var(--primary);
 }
 @media (max-width: 960px) {
-  .nav-bilingual-lbl { display: none; }
-  .nav-bilingual-btn { width: 38px; padding: 0; justify-content: center; }
+  .nav-bilingual-lbl, .nav-profile-name { display: none; }
+  .nav-bilingual-btn, .nav-profile-btn { width: 38px; padding: 0; justify-content: center; }
   .nav-tab span.lbl { display: none !important; }
   .nav-tab { padding: 7px 12px; }
 }
@@ -311,7 +323,8 @@ body.is-workspace .hub-nav { display: none; }
   font-size: 0.72rem; font-weight: 800; color: var(--ink-subtle); letter-spacing: .04em;
   text-transform: uppercase; margin-bottom: 6px;
 }
-.settings-profile-row { display: flex; gap: 6px; }
+.settings-profile-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.settings-profile-row .btn { flex: 1 1 calc(50% - 4px); min-width: 112px; }
 .settings-voice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
 .settings-voice-grid .btn { padding: 5px 6px; font-size: 0.74rem; gap: 4px; }
 
@@ -1751,23 +1764,90 @@ body.theme-dark .ets-p34-graphic-img {
   display: inline-flex; align-items: center; gap: 5px;
 }
 
-/* Profile Chooser Cards, Result Quick Inspector & Locked Live Paper Exam */
+/* Profile Chooser Cards, Profile Creator Modal, Result Quick Inspector & Locked Live Paper Exam */
 .profile-chooser-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px;
 }
 .profile-user-card {
-  padding: 22px 20px; border-radius: 16px; border: 2px solid var(--border-strong);
+  padding: 18px 18px 14px; border-radius: 16px; border: 2px solid var(--border-strong);
   background: var(--surface); text-align: left; cursor: pointer; transition: var(--transition);
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 10px; position: relative;
 }
 .profile-user-card:hover, .profile-user-card.is-current {
   border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); box-shadow: var(--shadow-md);
 }
+.profile-user-card.is-add-card {
+  border-style: dashed; border-color: var(--primary); background: var(--surface-2);
+  align-items: center; justify-content: center; text-align: center; min-height: 132px; gap: 8px;
+}
+.profile-user-card.is-add-card:hover {
+  background: var(--primary-soft); border-style: solid;
+}
+.profile-card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px;
+}
+.profile-card-tools {
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.profile-tool-btn {
+  width: 28px; height: 28px; padding: 0; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--ink-muted); display: inline-grid; place-items: center;
+  cursor: pointer; transition: var(--transition);
+}
+.profile-tool-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--surface-2); }
+.profile-tool-btn.is-danger:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
 .profile-avatar {
-  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
-  font-size: 1.3333rem; font-weight: 900; color: #fff;
+  width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0;
+  font-size: 1.25rem; font-weight: 900; color: #fff; letter-spacing: -.02em;
   background: linear-gradient(135deg, #2563eb, #0d9488);
 }
+.profile-modal-tabs {
+  display: flex; gap: 6px; padding: 4px; border-radius: 12px; background: var(--surface-2);
+  border: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap;
+}
+.profile-modal-tab {
+  flex: 1; min-width: 110px; padding: 8px 10px; border-radius: 9px; border: none; background: transparent;
+  color: var(--ink-muted); font-size: 0.84rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: var(--transition);
+}
+.profile-modal-tab:hover { color: var(--ink); background: var(--surface); }
+.profile-modal-tab.active { background: var(--primary); color: #fff; box-shadow: var(--shadow-sm); }
+.profile-preview-card {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px;
+  background: var(--surface-2); border: 1.5px solid var(--border-strong); margin-bottom: 14px;
+}
+.profile-form-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.profile-field { display: flex; flex-direction: column; gap: 5px; }
+.profile-field.full { grid-column: 1 / -1; }
+.profile-field label {
+  font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); letter-spacing: .02em;
+}
+.profile-swatch-row { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 2px; }
+.profile-swatch {
+  width: 34px; height: 34px; border-radius: 10px; border: 2.5px solid transparent; cursor: pointer;
+  display: inline-grid; place-items: center; color: #fff; transition: var(--transition); padding: 0;
+}
+.profile-swatch:hover { transform: scale(1.08); }
+.profile-swatch.active { border-color: var(--ink); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); transform: scale(1.06); }
+.profile-score-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.profile-score-chip {
+  padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+  background: var(--surface); color: var(--ink); font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  transition: var(--transition);
+}
+.profile-score-chip:hover { border-color: var(--primary); color: var(--primary); }
+.profile-score-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.profile-sync-box {
+  padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 0.83rem; color: var(--ink-muted); line-height: 1.55; margin-bottom: 12px;
+}
+.profile-code-area {
+  width: 100%; min-height: 82px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border-strong);
+  background: var(--surface); color: var(--ink); font-family: var(--font-mono); font-size: 0.82rem; resize: vertical;
+}
+.profile-code-area:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
 .res-inspector-card {
   padding: 18px 20px; border-radius: 14px; border: 2px solid var(--primary);
   background: var(--surface); box-shadow: var(--shadow-md); margin-top: 14px;
@@ -1785,7 +1865,7 @@ body.theme-dark .ets-p34-graphic-img {
   color: var(--primary); margin: 8px 0;
 }
 @media (max-width: 640px) {
-  .profile-chooser-grid { grid-template-columns: 1fr; }
+  .profile-chooser-grid, .profile-form-grid { grid-template-columns: 1fr; }
 }
 
 /* Floating Selection Popover (Tests & Formulas) */
@@ -3251,7 +3331,8 @@ body[data-theme="dark"] .p1-floating-actions {
   .nav-tab { padding: 6px 9px; min-height: 36px; border-radius: 9px; }
   .nav-tab span.lbl { display: none !important; }
   .nav-actions { gap: 4px; }
-  .nav-bilingual-btn, .settings-trigger-btn { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 9px; }
+  .nav-bilingual-btn, .nav-profile-btn, .settings-trigger-btn { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 9px; }
+  .nav-profile-av { width: 22px; height: 22px; font-size: 0.65rem; border-radius: 6px; }
 
   .page-wrap {
     padding: 8px max(10px, env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
@@ -4313,6 +4394,10 @@ body.theme-dark .ets-booklet-page-img {
       <button class="nav-tab" data-route="notebook" onclick="ETS.navigate('notebook')"><span class="nav-ico" data-nav-icon="bookmark"></span> <span class="lbl">Sổ Lỗi Sai</span></button>
     </nav>
     <div class="nav-actions">
+      <button type="button" class="btn btn-sm nav-profile-btn" id="navProfileBtn" onclick="ETS.openProfileSwitcherModal(false)" title="Đổi hoặc tạo hồ sơ người học">
+        <span class="nav-profile-av" id="navProfileAv">GB</span>
+        <span class="nav-profile-name" id="navProfileName">Gia Bảo</span>
+      </button>
       <button type="button" class="btn btn-sm nav-bilingual-btn" id="navBilingualBtn" onclick="ETS.toggleBilingual()" aria-pressed="true" title="Bật / tắt song ngữ Anh – Việt">
         <span data-nav-icon="globe"></span><span class="nav-bilingual-lbl">Song ngữ</span>
       </button>
@@ -5599,10 +5684,155 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
   }
 
   const PROFILE_KEY = 'ets2026_active_profile';
-  const PROFILE_USERS = {
-    bao: { id: 'bao', name: 'Nguyễn Gia Bảo', shortName: 'Gia Bảo', badge: 'B' },
-    anh: { id: 'anh', name: 'Nguyễn Thị Ngọc Ánh', shortName: 'Ngọc Ánh', badge: 'A' },
+  const CUSTOM_PROFILES_KEY = 'ets2026_custom_profiles_v1';
+  const DELETED_PROFILES_KEY = 'ets2026_deleted_profiles_v1';
+  const CLOUD_REGISTRY_UUID = 'c91e6b40-3d2a-48f5-9e74-6a12f8d53b09';
+  const PROFILE_COLORS = [
+    { id: 'ocean', label: 'Xanh Đại Dương', css: 'linear-gradient(135deg,#2563eb,#0d9488)' },
+    { id: 'teal', label: 'Ngọc Bích', css: 'linear-gradient(135deg,#0d9488,#0284c7)' },
+    { id: 'indigo', label: 'Tím Chàm', css: 'linear-gradient(135deg,#4f46e5,#9333ea)' },
+    { id: 'amber', label: 'Hổ Phách', css: 'linear-gradient(135deg,#d97706,#ea580c)' },
+    { id: 'rose', label: 'Hồng San Hô', css: 'linear-gradient(135deg,#e11d48,#db2777)' },
+    { id: 'emerald', label: 'Xanh Lá', css: 'linear-gradient(135deg,#059669,#16a34a)' },
+  ];
+  const BUILTIN_PROFILE_IDS = ['bao', 'anh'];
+  const BUILTIN_PROFILES = {
+    bao: { id: 'bao', name: 'Nguyễn Gia Bảo', shortName: 'Gia Bảo', initials: 'GB', badge: 'B', colorId: 'ocean', color: 'linear-gradient(135deg,#2563eb,#0d9488)', cloudUuid: '8f4b2e19-7c3a-4d91-b862-15e9c0a47d21', isBuiltin: true },
+    anh: { id: 'anh', name: 'Nguyễn Thị Ngọc Ánh', shortName: 'Ngọc Ánh', initials: 'NA', badge: 'A', colorId: 'teal', color: 'linear-gradient(135deg,#0d9488,#0284c7)', cloudUuid: '2876e83e-0f30-463e-afba-72d66d112064', isBuiltin: true },
   };
+  const PROFILE_ID_RX = /^[a-z0-9_]{2,48}$/;
+  const UUID_V4_RX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function getProfileColorObj(colorIdOrCss) {
+    const found = PROFILE_COLORS.find((c) => c.id === colorIdOrCss || c.css === colorIdOrCss);
+    return found || PROFILE_COLORS[0];
+  }
+  function generateUuidV4() {
+    try {
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+      if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+        const b = new Uint8Array(16);
+        crypto.getRandomValues(b);
+        b[6] = (b[6] & 0x0f) | 0x40;
+        b[8] = (b[8] & 0x3f) | 0x80;
+        const h = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+        return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+      }
+    } catch (e) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+      const r = (Math.random() * 16) | 0;
+      return (c === 'x' ? r : ((r & 0x3) | 0x8)).toString(16);
+    });
+  }
+  function deriveShortName(fullName) {
+    const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'Học viên';
+    if (parts.length === 1) return parts[0].slice(0, 18);
+    return parts.slice(-2).join(' ').slice(0, 20);
+  }
+  function deriveInitials(fullName) {
+    const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'HV';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    const lastTwo = parts.slice(-2);
+    return (Array.from(lastTwo[0])[0] + Array.from(lastTwo[1])[0]).toUpperCase();
+  }
+  function sanitizeCustomProfileRecord(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const id = String(raw.id || '').trim().toLowerCase();
+    if (!PROFILE_ID_RX.test(id) || BUILTIN_PROFILES[id]) return null;
+    const name = String(raw.name || '').trim().slice(0, 48);
+    if (name.length < 2) return null;
+    const shortName = String(raw.shortName || '').trim().slice(0, 22) || deriveShortName(name);
+    const initials = String(raw.initials || '').trim().slice(0, 3).toUpperCase() || deriveInitials(name);
+    const col = getProfileColorObj(raw.colorId || raw.color);
+    const cloudUuid = UUID_V4_RX.test(String(raw.cloudUuid || '').trim()) ? String(raw.cloudUuid).trim().toLowerCase() : generateUuidV4();
+    const createdAt = Number(raw.createdAt) || Date.now();
+    const updatedAt = Number(raw.updatedAt) || createdAt;
+    const targetScore = Math.max(200, Math.min(990, Number(raw.targetScore) || 750));
+    const examDate = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.examDate || '')) ? String(raw.examDate) : '';
+    return {
+      id,
+      name,
+      shortName,
+      initials,
+      badge: initials.slice(0, 1) || 'U',
+      colorId: col.id,
+      color: col.css,
+      cloudUuid,
+      targetScore,
+      examDate,
+      createdAt,
+      updatedAt,
+      isBuiltin: false
+    };
+  }
+
+  let customProfilesList = [];
+  let deletedProfilesMap = {};
+  const PROFILE_USERS = {};
+  const CLOUD_PROFILE_UUIDS = {};
+
+  function loadCustomProfilesFromLocal() {
+    try {
+      const delRaw = localStorage.getItem(DELETED_PROFILES_KEY);
+      if (delRaw) {
+        const parsedDel = JSON.parse(delRaw);
+        if (parsedDel && typeof parsedDel === 'object' && !Array.isArray(parsedDel)) {
+          deletedProfilesMap = {};
+          Object.entries(parsedDel).forEach(([k, v]) => {
+            if (PROFILE_ID_RX.test(k) && !BUILTIN_PROFILES[k] && Number(v) > 0) deletedProfilesMap[k] = Number(v);
+          });
+        }
+      }
+    } catch (e) { deletedProfilesMap = {}; }
+    try {
+      const raw = localStorage.getItem(CUSTOM_PROFILES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        const seen = new Set();
+        customProfilesList = parsed
+          .map(sanitizeCustomProfileRecord)
+          .filter((p) => {
+            if (!p || seen.has(p.id)) return false;
+            const delTs = Number(deletedProfilesMap[p.id]) || 0;
+            if (delTs > (p.updatedAt || p.createdAt || 0)) return false;
+            seen.add(p.id);
+            return true;
+          })
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      } else {
+        customProfilesList = [];
+      }
+    } catch (e) { customProfilesList = []; }
+    rebuildProfileMaps();
+  }
+
+  function saveCustomProfilesToLocal() {
+    try {
+      localStorage.setItem(CUSTOM_PROFILES_KEY, JSON.stringify(customProfilesList));
+      localStorage.setItem(DELETED_PROFILES_KEY, JSON.stringify(deletedProfilesMap));
+    } catch (e) {}
+  }
+
+  function rebuildProfileMaps() {
+    Object.keys(PROFILE_USERS).forEach((k) => delete PROFILE_USERS[k]);
+    Object.keys(CLOUD_PROFILE_UUIDS).forEach((k) => delete CLOUD_PROFILE_UUIDS[k]);
+    BUILTIN_PROFILE_IDS.forEach((id) => {
+      PROFILE_USERS[id] = BUILTIN_PROFILES[id];
+      CLOUD_PROFILE_UUIDS[id] = BUILTIN_PROFILES[id].cloudUuid;
+    });
+    customProfilesList.forEach((p) => {
+      PROFILE_USERS[p.id] = p;
+      CLOUD_PROFILE_UUIDS[p.id] = p.cloudUuid;
+    });
+  }
+
+  function getAllProfileIds() {
+    return [...BUILTIN_PROFILE_IDS, ...customProfilesList.map((p) => p.id)];
+  }
+
+  loadCustomProfilesFromLocal();
   const FONT_SCALES = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'];
   const FONT_SCALE_LABELS = { xs: '90%', sm: '96%', md: '100%', lg: '112%', xl: '124%', xxl: '136%' };
   const TTS_VOICES = [
@@ -5874,12 +6104,94 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     } catch (e) {}
   })();
 
-  const CLOUD_PROFILE_UUIDS = {
-    bao: '8f4b2e19-7c3a-4d91-b862-15e9c0a47d21',
-    anh: '2876e83e-0f30-463e-afba-72d66d112064'
-  };
   let cloudSyncTimer = null;
   let inFlightCloudPushes = 0;
+
+  function mergeProfileRegistries(remoteObj) {
+    if (!remoteObj || typeof remoteObj !== 'object') return false;
+    const prevJson = JSON.stringify({ p: customProfilesList, d: deletedProfilesMap });
+    const nextDeleted = { ...deletedProfilesMap };
+    if (remoteObj.deleted && typeof remoteObj.deleted === 'object') {
+      Object.entries(remoteObj.deleted).forEach(([k, v]) => {
+        if (PROFILE_ID_RX.test(k) && !BUILTIN_PROFILES[k] && Number(v) > 0) {
+          nextDeleted[k] = Math.max(Number(nextDeleted[k]) || 0, Number(v));
+        }
+      });
+    }
+    const byId = new Map();
+    customProfilesList.forEach((p) => byId.set(p.id, p));
+    if (Array.isArray(remoteObj.profiles)) {
+      remoteObj.profiles.forEach((raw) => {
+        const clean = sanitizeCustomProfileRecord(raw);
+        if (!clean) return;
+        const cur = byId.get(clean.id);
+        if (!cur || (clean.updatedAt || 0) > (cur.updatedAt || 0)) {
+          byId.set(clean.id, clean);
+        }
+      });
+    }
+    const mergedList = [];
+    byId.forEach((p, id) => {
+      const delTs = Number(nextDeleted[id]) || 0;
+      if (delTs > (p.updatedAt || p.createdAt || 0)) return;
+      mergedList.push(p);
+    });
+    mergedList.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    customProfilesList = mergedList;
+    deletedProfilesMap = nextDeleted;
+    rebuildProfileMaps();
+    saveCustomProfilesToLocal();
+    const nextJson = JSON.stringify({ p: customProfilesList, d: deletedProfilesMap });
+    return nextJson !== prevJson;
+  }
+
+  function pushCloudProfileRegistry(syncNow) {
+    if (String(location.search || '').includes('noprofile')) return Promise.resolve(false);
+    const url = `https://textdb.dev/api/data/${CLOUD_REGISTRY_UUID}`;
+    const payloadStr = JSON.stringify({
+      version: 1,
+      updatedAt: Date.now(),
+      profiles: customProfilesList,
+      deleted: deletedProfilesMap
+    });
+    if (syncNow && navigator.sendBeacon) {
+      try {
+        const sent = navigator.sendBeacon(url, new Blob([payloadStr], { type: 'text/plain' }));
+        if (sent) return Promise.resolve(true);
+      } catch (e) {}
+    }
+    return fetch(url, {
+      method: 'POST',
+      keepalive: !!syncNow,
+      headers: { 'Content-Type': 'text/plain' },
+      body: payloadStr
+    }).then((r) => r.ok).catch(() => false);
+  }
+
+  async function fetchCloudProfileRegistry() {
+    if (String(location.search || '').includes('noprofile')) return false;
+    try {
+      const resp = await fetch(`https://textdb.dev/api/data/${CLOUD_REGISTRY_UUID}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) return false;
+      const txt = await resp.text();
+      if (!txt || !txt.trim().startsWith('{')) return false;
+      const remoteObj = JSON.parse(txt);
+      const localCountBefore = customProfilesList.length;
+      const changed = mergeProfileRegistries(remoteObj);
+      const remoteCount = Array.isArray(remoteObj.profiles) ? remoteObj.profiles.length : 0;
+      if (localCountBefore > 0 && customProfilesList.length > remoteCount) {
+        pushCloudProfileRegistry(false);
+      }
+      if (!PROFILE_USERS[activeProfileId]) {
+        activeProfileId = 'bao';
+        try { localStorage.setItem(PROFILE_KEY, 'bao'); } catch (e) {}
+      }
+      if (changed) renderNavState();
+      return changed;
+    } catch (e) {
+      return false;
+    }
+  }
 
   function isLocalServerOrigin() {
     return Boolean(window.__ETS_LOCAL_API__);
@@ -6159,6 +6471,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
   }, 18000);
 
   async function fetchRemoteProfileData(id) {
+    if (String(location.search || '').includes('noprofile')) return null;
     let bestData = null;
     const consider = (d) => {
       if (!d || !d.state) return;
@@ -6280,41 +6593,117 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     toast(`Đang học với hồ sơ: ${PROFILE_USERS[nextId].name}`);
   }
 
+  let profileModalState = {
+    isFirstVisit: false,
+    tab: 'list', // 'list' | 'create' | 'edit' | 'connect'
+    editId: null,
+    colorId: 'indigo',
+    targetScore: 750,
+    shortNameTouched: false
+  };
+
+  function encodeProfileSyncCode(u) {
+    if (!u || !u.id || !u.cloudUuid) return '';
+    const payload = JSON.stringify({
+      v: 1,
+      id: u.id,
+      name: u.name,
+      shortName: u.shortName,
+      colorId: u.colorId || 'indigo',
+      cloudUuid: u.cloudUuid
+    });
+    const bytes = new TextEncoder().encode(payload);
+    let bin = '';
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return `ETS-P1:${b64}`;
+  }
+
+  function decodeProfileSyncCode(rawStr) {
+    const cleaned = String(rawStr || '').trim().replace(/\s+/g, '');
+    if (!cleaned.startsWith('ETS-P1:')) throw new Error('Mã hồ sơ phải bắt đầu bằng ETS-P1:');
+    let b64 = cleaned.slice(7).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const jsonStr = new TextDecoder().decode(bytes);
+    const obj = JSON.parse(jsonStr);
+    if (!obj || typeof obj !== 'object') throw new Error('Cấu trúc mã không hợp lệ');
+    const id = String(obj.id || '').trim().toLowerCase();
+    if (BUILTIN_PROFILES[id]) return BUILTIN_PROFILES[id];
+    const clean = sanitizeCustomProfileRecord({
+      id,
+      name: obj.name,
+      shortName: obj.shortName,
+      colorId: obj.colorId || 'indigo',
+      cloudUuid: obj.cloudUuid,
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    });
+    if (!clean || !UUID_V4_RX.test(String(obj.cloudUuid || '').trim())) {
+      throw new Error('Mã hồ sơ thiếu thông tin hoặc UUID không hợp lệ');
+    }
+    return clean;
+  }
+
   function renderProfileCardsHtml(profilesList) {
     const byId = {};
     (profilesList || []).forEach((p) => { byId[p.id] = p; });
     const savedActive = (() => { try { return localStorage.getItem(PROFILE_KEY); } catch (e) { return ''; } })();
-    return ['bao', 'anh'].map((id) => {
+    const allIds = getAllProfileIds();
+    const cardsHtml = allIds.map((id) => {
       const u = PROFILE_USERS[id];
-      const initials = id === 'bao' ? 'GB' : 'NA';
+      if (!u) return '';
+      const initials = u.initials || deriveInitials(u.name);
       const info = byId[id] || {};
       const isAct = activeProfileId === id && !!savedActive;
       const hasAny = !!info.hasData || !!localStorage.getItem(getProfileStorageKey(id));
       const statLine = info.hasData
         ? `${info.mastered || 0} từ thuộc · ${info.answered || 0} câu đề · ${info.attempts || 0} lượt thi`
         : (hasAny ? 'Đã có dữ liệu trên trình duyệt này' : 'Hồ sơ mới sẵn sàng');
+      const goalChip = info.targetScore ? `<span class="badge" style="font-size:0.7rem;">Mục tiêu ${info.targetScore}+</span>` : '';
+      const toolsHtml = !u.isBuiltin
+        ? `
+          <div class="profile-card-tools" onclick="event.stopPropagation()">
+            <button type="button" class="profile-tool-btn" title="Sửa tên &amp; màu hồ sơ" aria-label="Sửa hồ sơ ${esc(u.name)}" onclick="event.stopPropagation();ETS.openEditProfileModal('${escJsStr(id)}')">${icon('edit')}</button>
+            <button type="button" class="profile-tool-btn" title="Sao chép mã đồng bộ sang thiết bị khác" aria-label="Sao chép mã đồng bộ ${esc(u.name)}" onclick="event.stopPropagation();ETS.copyProfileSyncCode('${escJsStr(id)}')">${icon('smartphone')}</button>
+            <button type="button" class="profile-tool-btn is-danger" title="Xóa hồ sơ này" aria-label="Xóa hồ sơ ${esc(u.name)}" onclick="event.stopPropagation();ETS.deleteCustomProfile('${escJsStr(id)}')">${icon('trash')}</button>
+          </div>
+        `
+        : '<span style="font-size:0.72rem;font-weight:700;color:var(--ink-subtle);">Hồ sơ gốc</span>';
       return `
-        <button type="button" class="profile-user-card ${isAct ? 'is-current' : ''}" onclick="ETS.selectProfile('${id}', true)">
+        <div role="button" tabindex="0" class="profile-user-card ${isAct ? 'is-current' : ''}" data-profile-id="${esc(id)}" onclick="ETS.selectProfile('${escJsStr(id)}', true)" onkeydown="if(event.target&&event.target.closest&&event.target.closest('.profile-card-tools'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();ETS.selectProfile('${escJsStr(id)}', true);}">
           <div style="display:flex;align-items:center;gap:12px;">
-            <div class="profile-avatar" style="${id === 'anh' ? 'background:linear-gradient(135deg,#0d9488,#0284c7);' : ''}">${initials}</div>
+            <div class="profile-avatar" style="background:${esc(u.color || PROFILE_COLORS[0].css)};">${esc(initials)}</div>
             <div style="flex:1;min-width:0;">
-              <div style="font-size:1.0667rem;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span>${esc(u.name)}</span>
+              <div style="font-size:1.02rem;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="overflow:hidden;text-overflow:ellipsis;">${esc(u.name)}</span>
                 ${isAct ? '<span class="badge badge-primary">Đang học</span>' : ''}
+                ${goalChip}
               </div>
-              <div style="font-size:0.8333rem;color:var(--ink-muted);margin-top:3px;">${esc(statLine)}</div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);margin-top:3px;">${esc(statLine)}</div>
             </div>
           </div>
-          <div style="display:flex;justify-content:flex-end;">
+          <div class="profile-card-foot">
+            ${toolsHtml}
             <span class="btn btn-xs ${isAct ? 'btn-primary' : ''}">${isAct ? 'Tiếp tục' : 'Chọn hồ sơ'} ${icon('arrow-right')}</span>
           </div>
-        </button>
+        </div>
       `;
     }).join('');
+    const addCardHtml = `
+      <button type="button" class="profile-user-card is-add-card" id="btnAddProfileCard" onclick="ETS.switchProfileModalTab('create')">
+        <div class="profile-avatar" style="background:var(--primary-soft);color:var(--primary);border:2px dashed var(--primary);">${icon('plus')}</div>
+        <div style="font-size:0.98rem;font-weight:900;color:var(--primary);">Tạo hồ sơ mới</div>
+        <div style="font-size:0.8rem;color:var(--ink-muted);max-width:220px;">Thêm người học mới với tiến độ từ vựng, điểm đề &amp; đồng bộ đám mây riêng</div>
+      </button>
+    `;
+    return cardsHtml + addCardHtml;
   }
 
   function getActiveProfile() {
-    return PROFILE_USERS[activeProfileId] || PROFILE_USERS.bao;
+    return PROFILE_USERS[activeProfileId] || BUILTIN_PROFILES.bao;
   }
 
   function computeProfileSummaryFromState(id, stObj) {
@@ -6325,38 +6714,469 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     let answered = 0;
     Object.values(ansByTest).forEach((m) => { if (m && typeof m === 'object') answered += Object.keys(m).length; });
     const attempts = Array.isArray(s.test && s.test.attempts) ? s.test.attempts.length : 0;
+    const targetScore = Number(s.daily && s.daily.targetScore) || (PROFILE_USERS[id] && PROFILE_USERS[id].targetScore) || 0;
     const hasData = mastered > 0 || answered > 0 || attempts > 0 || Object.keys(statuses).length > 0;
-    return { id, hasData, mastered, answered, attempts };
+    return { id, hasData, mastered, answered, attempts, targetScore };
   }
 
   function getLocalProfilesSummaries() {
-    return ['bao', 'anh'].map((id) => {
+    return getAllProfileIds().map((id) => {
       try {
         const raw = localStorage.getItem(getProfileStorageKey(id));
         if (raw) return computeProfileSummaryFromState(id, JSON.parse(raw));
       } catch (e) {}
-      return { id, hasData: false, mastered: 0, answered: 0, attempts: 0 };
+      const u = PROFILE_USERS[id];
+      return { id, hasData: false, mastered: 0, answered: 0, attempts: 0, targetScore: (u && u.targetScore) || 0 };
     });
   }
 
-  function openProfileSwitcherModal(isFirstVisit) {
-    openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong style="font-size:1.0667rem;">${icon('user')} Chọn Hồ Sơ Người Học</strong>
-        <button class="btn btn-sm" onclick="ETS.closeModal()">${icon('close')} Đóng</button>
+  function renderProfileFormBodyHtml() {
+    const isEdit = profileModalState.tab === 'edit' && profileModalState.editId && PROFILE_USERS[profileModalState.editId];
+    const editing = isEdit ? PROFILE_USERS[profileModalState.editId] : null;
+    const initName = editing ? editing.name : '';
+    const initShort = editing ? editing.shortName : '';
+    const initCol = getProfileColorObj(profileModalState.colorId || (editing && editing.colorId) || 'indigo');
+    const initScore = Number(profileModalState.targetScore) || (editing && editing.targetScore) || 750;
+    const initExamDate = (editing && editing.examDate) || '';
+    const previewName = initName || 'Tên người học mới';
+    const previewShort = initShort || deriveShortName(previewName);
+    const previewInit = initName ? deriveInitials(initName) : 'HV';
+    return `
+      <div class="profile-preview-card">
+        <div class="profile-avatar" id="pfPreviewAvatar" style="background:${esc(initCol.css)};">${esc(previewInit)}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:1.05rem;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="pfPreviewName">${esc(previewName)}</span>
+            <span class="badge badge-primary" id="pfPreviewGoal">Mục tiêu ${initScore}+</span>
+          </div>
+          <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:3px;">
+            Hiển thị gọn: <strong id="pfPreviewShort">${esc(previewShort)}</strong> · Tự động tạo kho đám mây riêng
+          </div>
+        </div>
       </div>
-      <p style="font-size:0.8667rem;color:var(--ink-muted);margin:0 0 14px;">
-        Mỗi người có tiến độ 1.600 từ vựng, lịch sử làm đề, ghi chú &amp; chứng chỉ riêng — tự động lưu và đồng bộ đám mây 24/7 trên mọi thiết bị.
-      </p>
-      <div id="profileChooserCards" class="profile-chooser-grid">
-        ${renderProfileCardsHtml(getLocalProfilesSummaries())}
+      <form id="etsProfileForm" onsubmit="event.preventDefault();ETS.submitProfileForm();">
+        <div class="profile-form-grid">
+          <div class="profile-field full">
+            <label for="pfFullName">Họ và tên người học *</label>
+            <input type="text" id="pfFullName" class="input" maxlength="48" required placeholder="VD: Trần Minh Khôi, Lê Thảo Vy..." value="${esc(initName)}" oninput="ETS.updateProfileFormPreview()">
+          </div>
+          <div class="profile-field">
+            <label for="pfShortName">Tên gọi ngắn (hiển thị trên thanh menu)</label>
+            <input type="text" id="pfShortName" class="input" maxlength="22" placeholder="Tự động rút gọn từ họ tên" value="${esc(initShort)}" oninput="ETS.onProfileShortNameInput()">
+          </div>
+          ${!isEdit ? `
+            <div class="profile-field">
+              <label for="pfExamDate">Ngày thi dự kiến (tùy chọn)</label>
+              <input type="date" id="pfExamDate" class="input" value="${esc(initExamDate)}">
+            </div>
+          ` : `
+            <div class="profile-field">
+              <label>Đồng bộ đám mây</label>
+              <button type="button" class="btn btn-sm" style="justify-content:center;" onclick="ETS.copyProfileSyncCode('${escJsStr(editing.id)}')">${icon('smartphone')} Sao chép mã đồng bộ</button>
+            </div>
+          `}
+          <div class="profile-field full">
+            <label>Màu biểu tượng Avatar</label>
+            <div class="profile-swatch-row" id="pfColorSwatches">
+              ${PROFILE_COLORS.map((c) => `
+                <button type="button" class="profile-swatch ${c.id === initCol.id ? 'active' : ''}" data-color-id="${c.id}" style="background:${c.css};" title="${esc(c.label)}" aria-label="${esc(c.label)}" onclick="ETS.selectProfileFormColor('${c.id}')">
+                  ${c.id === initCol.id ? icon('check') : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          ${!isEdit ? `
+            <div class="profile-field full">
+              <label>Mục tiêu điểm TOEIC ban đầu</label>
+              <div class="profile-score-chips" id="pfScoreChips">
+                ${[550, 650, 750, 850, 900].map((sc) => `
+                  <button type="button" class="profile-score-chip ${initScore === sc ? 'active' : ''}" data-score="${sc}" onclick="ETS.selectProfileFormScore(${sc})">${sc}+</button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+        <div id="pfFormError" style="display:none;margin-top:10px;padding:8px 11px;border-radius:9px;background:var(--danger-soft);color:var(--danger);font-size:0.82rem;font-weight:700;"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="ETS.switchProfileModalTab('list')">${icon('arrow-left')} Quay lại danh sách</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="pfSubmitBtn">
+            ${icon(isEdit ? 'save' : 'plus')} ${isEdit ? 'Lưu thay đổi' : 'Tạo hồ sơ & Bắt đầu học'}
+          </button>
+        </div>
+      </form>
+    `;
+  }
+
+  function renderProfileConnectBodyHtml() {
+    return `
+      <div class="profile-sync-box">
+        <strong>${icon('smartphone')} Kết nối nhanh hồ sơ từ thiết bị khác:</strong><br>
+        Mọi hồ sơ mới tạo đã tự động đồng bộ qua danh sách đám mây chung. Nếu thiết bị kia chưa hiện ngay (hoặc bạn muốn nạp trực tiếp), hãy bấm nút <strong>Sao chép mã đồng bộ</strong> trên thẻ hồ sơ rồi dán mã <code>ETS-P1:...</code> vào ô bên dưới.
       </div>
-    `, { closeable: !isFirstVisit });
-    Promise.all(['bao', 'anh'].map((id) => fetchRemoteProfileData(id).then((d) => computeProfileSummaryFromState(id, d && d.state))))
-      .then((list) => {
-        const box = document.getElementById('profileChooserCards');
-        if (box && Array.isArray(list)) box.innerHTML = renderProfileCardsHtml(list);
-      }).catch(() => {});
+      <div class="profile-field full">
+        <label for="pfSyncCodeInput">Dán Mã đồng bộ hồ sơ (ETS-P1:...)</label>
+        <textarea id="pfSyncCodeInput" class="profile-code-area" placeholder="ETS-P1:eyJ2IjoxLCJpZCI6InVf..."></textarea>
+      </div>
+      <div id="pfConnectError" style="display:none;margin-top:10px;padding:8px 11px;border-radius:9px;background:var(--danger-soft);color:var(--danger);font-size:0.82rem;font-weight:700;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" onclick="ETS.switchProfileModalTab('list')">${icon('arrow-left')} Quay lại danh sách</button>
+        <button type="button" class="btn btn-sm btn-primary" id="pfConnectSubmitBtn" onclick="ETS.importProfileSyncCode()">${icon('check')} Kết nối &amp; Tải tiến độ</button>
+      </div>
+    `;
+  }
+
+  function renderProfileModalInnerHtml() {
+    const tab = profileModalState.tab || 'list';
+    const total = getAllProfileIds().length;
+    const bodyHtml = tab === 'list'
+      ? `
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 12px;">
+          Mỗi hồ sơ có tiến độ 1.600 từ vựng, lịch sử 20 đề thi, ghi chú &amp; mục tiêu riêng — tự động lưu và đồng bộ đám mây 24/7 trên mọi thiết bị.
+        </p>
+        <div id="profileChooserCards" class="profile-chooser-grid">
+          ${renderProfileCardsHtml(getLocalProfilesSummaries())}
+        </div>
+      `
+      : (tab === 'connect' ? renderProfileConnectBodyHtml() : renderProfileFormBodyHtml());
+
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <strong style="font-size:1.08rem;display:inline-flex;align-items:center;gap:7px;">${icon('users-group')} Hồ Sơ Người Học (${total})</strong>
+        <button type="button" class="btn btn-sm" onclick="ETS.closeModal()">${icon('close')} Đóng</button>
+      </div>
+      <div class="profile-modal-tabs" role="tablist">
+        <button type="button" role="tab" class="profile-modal-tab ${tab === 'list' ? 'active' : ''}" onclick="ETS.switchProfileModalTab('list')">
+          ${icon('user')} Danh sách (${total})
+        </button>
+        <button type="button" role="tab" class="profile-modal-tab ${(tab === 'create' || tab === 'edit') ? 'active' : ''}" onclick="ETS.switchProfileModalTab('create')">
+          ${icon('plus')} ${tab === 'edit' ? 'Sửa hồ sơ' : 'Tạo hồ sơ mới'}
+        </button>
+        <button type="button" role="tab" class="profile-modal-tab ${tab === 'connect' ? 'active' : ''}" onclick="ETS.switchProfileModalTab('connect')">
+          ${icon('smartphone')} Kết nối máy khác
+        </button>
+      </div>
+      <div id="profileModalBody">${bodyHtml}</div>
+    `;
+  }
+
+  function refreshProfileListSummariesAsync() {
+    if (String(location.search || '').includes('noprofile')) return;
+    fetchCloudProfileRegistry().then(() => {
+      const ids = getAllProfileIds();
+      const boxNow = document.getElementById('profileChooserCards');
+      if (boxNow) boxNow.innerHTML = renderProfileCardsHtml(getLocalProfilesSummaries());
+      return Promise.all(ids.map((id) => fetchRemoteProfileData(id).then((d) => {
+        const remoteSum = computeProfileSummaryFromState(id, d && d.state);
+        if (remoteSum.hasData) return remoteSum;
+        try {
+          const raw = localStorage.getItem(getProfileStorageKey(id));
+          if (raw) return computeProfileSummaryFromState(id, JSON.parse(raw));
+        } catch (e) {}
+        return remoteSum;
+      })));
+    }).then((list) => {
+      const box = document.getElementById('profileChooserCards');
+      if (box && Array.isArray(list)) box.innerHTML = renderProfileCardsHtml(list);
+    }).catch(() => {});
+  }
+
+  function openProfileSwitcherModal(isFirstVisit, initialTab) {
+    const tab = initialTab || 'list';
+    const nextColorIdx = (BUILTIN_PROFILE_IDS.length + customProfilesList.length) % PROFILE_COLORS.length;
+    profileModalState = {
+      isFirstVisit: !!isFirstVisit,
+      tab,
+      editId: null,
+      colorId: PROFILE_COLORS[nextColorIdx].id,
+      targetScore: 750,
+      shortNameTouched: false
+    };
+    openModal(renderProfileModalInnerHtml(), { closeable: !isFirstVisit });
+    if (tab === 'list') {
+      refreshProfileListSummariesAsync();
+    } else if (tab === 'create') {
+      setTimeout(() => { const el = document.getElementById('pfFullName'); if (el) el.focus(); }, 40);
+    }
+  }
+
+  function openCreateProfileModal() {
+    openProfileSwitcherModal(false, 'create');
+  }
+
+  function openEditProfileModal(pid) {
+    const u = PROFILE_USERS[pid];
+    if (!u || u.isBuiltin) {
+      toast('Hồ sơ gốc được bảo vệ cố định để tránh lệch đồng bộ.');
+      return;
+    }
+    profileModalState = {
+      isFirstVisit: false,
+      tab: 'edit',
+      editId: u.id,
+      colorId: u.colorId || 'indigo',
+      targetScore: u.targetScore || 750,
+      shortNameTouched: true
+    };
+    const modalCard = document.querySelector('#etsModal .modal-card');
+    if (modalCard) {
+      modalCard.innerHTML = renderProfileModalInnerHtml();
+    } else {
+      openModal(renderProfileModalInnerHtml(), { closeable: true });
+    }
+    setTimeout(() => { const el = document.getElementById('pfFullName'); if (el) el.focus(); }, 40);
+  }
+
+  function switchProfileModalTab(tab) {
+    const valid = ['list', 'create', 'connect'].includes(tab) ? tab : 'list';
+    profileModalState.tab = valid;
+    if (valid !== 'edit') profileModalState.editId = null;
+    if (valid === 'create') {
+      const nextColorIdx = (BUILTIN_PROFILE_IDS.length + customProfilesList.length) % PROFILE_COLORS.length;
+      profileModalState.colorId = PROFILE_COLORS[nextColorIdx].id;
+      profileModalState.targetScore = 750;
+      profileModalState.shortNameTouched = false;
+    }
+    const modalCard = document.querySelector('#etsModal .modal-card');
+    if (modalCard) {
+      modalCard.innerHTML = renderProfileModalInnerHtml();
+    } else {
+      openModal(renderProfileModalInnerHtml(), { closeable: !profileModalState.isFirstVisit });
+    }
+    if (valid === 'list') {
+      refreshProfileListSummariesAsync();
+    } else if (valid === 'create') {
+      setTimeout(() => { const el = document.getElementById('pfFullName'); if (el) el.focus(); }, 40);
+    } else if (valid === 'connect') {
+      setTimeout(() => { const el = document.getElementById('pfSyncCodeInput'); if (el) el.focus(); }, 40);
+    }
+  }
+
+  function onProfileShortNameInput() {
+    profileModalState.shortNameTouched = true;
+    updateProfileFormPreview();
+  }
+
+  function updateProfileFormPreview() {
+    const nameEl = document.getElementById('pfFullName');
+    const shortEl = document.getElementById('pfShortName');
+    const fullName = nameEl ? nameEl.value.trim() : '';
+    if (shortEl && !profileModalState.shortNameTouched) {
+      shortEl.value = fullName ? deriveShortName(fullName) : '';
+    }
+    const shortVal = (shortEl && shortEl.value.trim()) || (fullName ? deriveShortName(fullName) : 'Học viên');
+    const initials = fullName ? deriveInitials(fullName) : 'HV';
+    const col = getProfileColorObj(profileModalState.colorId);
+    const av = document.getElementById('pfPreviewAvatar');
+    const nm = document.getElementById('pfPreviewName');
+    const sn = document.getElementById('pfPreviewShort');
+    const gl = document.getElementById('pfPreviewGoal');
+    if (av) { av.textContent = initials; av.style.background = col.css; }
+    if (nm) nm.textContent = fullName || 'Tên người học mới';
+    if (sn) sn.textContent = shortVal;
+    if (gl) gl.textContent = `Mục tiêu ${profileModalState.targetScore || 750}+`;
+  }
+
+  function selectProfileFormColor(colorId) {
+    const col = getProfileColorObj(colorId);
+    profileModalState.colorId = col.id;
+    document.querySelectorAll('#pfColorSwatches .profile-swatch').forEach((btn) => {
+      const act = btn.dataset.colorId === col.id;
+      btn.classList.toggle('active', act);
+      btn.innerHTML = act ? icon('check') : '';
+    });
+    updateProfileFormPreview();
+  }
+
+  function selectProfileFormScore(score) {
+    profileModalState.targetScore = Math.max(200, Math.min(990, Number(score) || 750));
+    document.querySelectorAll('#pfScoreChips .profile-score-chip').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.score) === profileModalState.targetScore);
+    });
+    updateProfileFormPreview();
+  }
+
+  async function submitProfileForm() {
+    const nameEl = document.getElementById('pfFullName');
+    const shortEl = document.getElementById('pfShortName');
+    const dateEl = document.getElementById('pfExamDate');
+    const errEl = document.getElementById('pfFormError');
+    const showErr = (msg) => {
+      if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+    };
+    if (errEl) errEl.style.display = 'none';
+
+    const fullName = (nameEl ? nameEl.value : '').trim().replace(/\s+/g, ' ');
+    if (fullName.length < 2) {
+      showErr('Vui lòng nhập họ tên người học ít nhất 2 ký tự.');
+      if (nameEl) nameEl.focus();
+      return;
+    }
+    const shortName = ((shortEl ? shortEl.value : '').trim().replace(/\s+/g, ' ') || deriveShortName(fullName)).slice(0, 22);
+    const col = getProfileColorObj(profileModalState.colorId);
+    const nowTs = Date.now();
+
+    if (profileModalState.tab === 'edit' && profileModalState.editId) {
+      const idx = customProfilesList.findIndex((p) => p.id === profileModalState.editId);
+      if (idx < 0) { showErr('Không tìm thấy hồ sơ cần sửa.'); return; }
+      const updated = {
+        ...customProfilesList[idx],
+        name: fullName.slice(0, 48),
+        shortName,
+        initials: deriveInitials(fullName),
+        badge: deriveInitials(fullName).slice(0, 1) || 'U',
+        colorId: col.id,
+        color: col.css,
+        updatedAt: nowTs
+      };
+      customProfilesList[idx] = updated;
+      rebuildProfileMaps();
+      saveCustomProfilesToLocal();
+      pushCloudProfileRegistry(false);
+      renderNavState();
+      toast(`Đã cập nhật hồ sơ: ${updated.name}`);
+      switchProfileModalTab('list');
+      return;
+    }
+
+    const dup = Object.values(PROFILE_USERS).find((u) => u && u.name.trim().toLowerCase() === fullName.toLowerCase());
+    if (dup) {
+      showErr(`Hồ sơ "${fullName}" đã tồn tại. Vui lòng chọn trực tiếp trong Danh sách hoặc nhập tên khác.`);
+      return;
+    }
+
+    const randSuffix = Math.random().toString(36).slice(2, 6);
+    const newId = `u_${nowTs.toString(36)}_${randSuffix}`;
+    const targetScore = Math.max(200, Math.min(990, Number(profileModalState.targetScore) || 750));
+    const examDate = dateEl && /^\d{4}-\d{2}-\d{2}$/.test(dateEl.value) ? dateEl.value : '';
+    const record = sanitizeCustomProfileRecord({
+      id: newId,
+      name: fullName,
+      shortName,
+      initials: deriveInitials(fullName),
+      colorId: col.id,
+      cloudUuid: generateUuidV4(),
+      targetScore,
+      examDate,
+      createdAt: nowTs,
+      updatedAt: nowTs
+    });
+    if (!record) {
+      showErr('Không thể khởi tạo hồ sơ. Vui lòng kiểm tra lại thông tin.');
+      return;
+    }
+
+    customProfilesList.push(record);
+    delete deletedProfilesMap[record.id];
+    rebuildProfileMaps();
+    saveCustomProfilesToLocal();
+
+    const initState = defaultState();
+    initState.daily.targetScore = targetScore;
+    if (examDate) initState.daily.examDate = examDate;
+    initState._lastEditAt = nowTs;
+    try {
+      localStorage.setItem(getProfileStorageKey(record.id), serializeStateForStorage(initState));
+      localStorage.setItem(getProfileStorageKey(record.id) + '_ts', String(nowTs));
+    } catch (e) {}
+
+    pushCloudProfileRegistry(false);
+    if (!String(location.search || '').includes('noprofile')) {
+      pushProfileToCloud(record.id, JSON.stringify({ state: initState, updatedAt: nowTs }), false);
+    }
+
+    await selectProfile(record.id, true);
+    toast(`Đã tạo hồ sơ mới: ${record.name} (Mục tiêu ${targetScore}+)`);
+  }
+
+  function copyProfileSyncCode(pid) {
+    const u = PROFILE_USERS[pid];
+    if (!u) return;
+    const code = encodeProfileSyncCode(u);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code)
+        .then(() => toast(`Đã sao chép mã đồng bộ của ${u.shortName}! Dán mã này ở máy khác để đồng bộ.`))
+        .catch(() => {
+          window.prompt(`Sao chép mã đồng bộ hồ sơ "${u.name}":`, code);
+        });
+    } else {
+      window.prompt(`Sao chép mã đồng bộ hồ sơ "${u.name}":`, code);
+    }
+  }
+
+  async function importProfileSyncCode() {
+    const inp = document.getElementById('pfSyncCodeInput');
+    const errEl = document.getElementById('pfConnectError');
+    if (errEl) errEl.style.display = 'none';
+    const raw = inp ? inp.value : '';
+    try {
+      const rec = decodeProfileSyncCode(raw);
+      if (rec.isBuiltin) {
+        await selectProfile(rec.id, true);
+        return;
+      }
+      const idx = customProfilesList.findIndex((p) => p.id === rec.id);
+      if (idx >= 0) {
+        customProfilesList[idx] = { ...customProfilesList[idx], ...rec, updatedAt: Date.now() };
+      } else {
+        customProfilesList.push(rec);
+      }
+      delete deletedProfilesMap[rec.id];
+      rebuildProfileMaps();
+      saveCustomProfilesToLocal();
+      pushCloudProfileRegistry(false);
+      await selectProfile(rec.id, true);
+      toast(`Đã kết nối & tải hồ sơ: ${rec.name}`);
+    } catch (e) {
+      if (errEl) {
+        errEl.textContent = e && e.message ? e.message : 'Mã đồng bộ không hợp lệ.';
+        errEl.style.display = 'block';
+      }
+    }
+  }
+
+  function deleteCustomProfile(pid) {
+    const u = PROFILE_USERS[pid];
+    if (!u || u.isBuiltin) {
+      toast('Không thể xóa hồ sơ mặc định của hệ thống.');
+      return;
+    }
+    confirmModal({
+      title: `Xóa hồ sơ: ${u.name}`,
+      message: `Bạn có chắc chắn muốn xóa hồ sơ <strong>${esc(u.name)}</strong> khỏi danh sách không? Toàn bộ tiến độ lưu trên trình duyệt của hồ sơ này sẽ bị gỡ bỏ (các hồ sơ khác hoàn toàn không bị ảnh hưởng).`,
+      confirmText: 'Xóa hồ sơ này',
+      cancelText: 'Giữ lại',
+      danger: true,
+      onConfirm: async () => {
+        const wasActive = activeProfileId === pid;
+        const storageKeyToRemove = getProfileStorageKey(pid);
+        const baoProtectedKey = `${STORAGE_KEY}_bao`;
+        const anhProtectedKey = `${STORAGE_KEY}_anh`;
+        if (wasActive) {
+          profileDirty = false;
+          if (localFlushTimer) { clearTimeout(localFlushTimer); localFlushTimer = null; }
+          if (profileSyncTimer) { clearTimeout(profileSyncTimer); profileSyncTimer = null; }
+          if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
+        }
+        customProfilesList = customProfilesList.filter((p) => p.id !== pid);
+        deletedProfilesMap[pid] = Date.now();
+        rebuildProfileMaps();
+        saveCustomProfilesToLocal();
+        try {
+          if (storageKeyToRemove && storageKeyToRemove !== baoProtectedKey && storageKeyToRemove !== anhProtectedKey) {
+            localStorage.removeItem(storageKeyToRemove);
+            localStorage.removeItem(storageKeyToRemove + '_ts');
+          }
+        } catch (e) {}
+        pushCloudProfileRegistry(true);
+        if (wasActive) {
+          await selectProfile('bao', true);
+        } else {
+          renderNavState();
+        }
+        toast(`Đã xóa hồ sơ: ${u.name}`);
+        openProfileSwitcherModal(false, 'list');
+      }
+    });
   }
 
   function trackDailyProgress(type, amount = 1) {
@@ -7954,11 +8774,22 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
       const tCount = (DB.formulasRich && Array.isArray(DB.formulasRich.parsed) && DB.formulasRich.parsed.length) || 49;
       fLbl.textContent = `Công Thức (${tCount})`;
     }
+    const activeU = getActiveProfile();
+    const pBtn = document.getElementById('navProfileBtn');
+    const pAv = document.getElementById('navProfileAv');
+    const pNm = document.getElementById('navProfileName');
+    if (pBtn && activeU) {
+      pBtn.title = `Hồ sơ đang học: ${activeU.name} (Bấm để chuyển hoặc tạo hồ sơ mới)`;
+      if (pAv) {
+        pAv.textContent = activeU.initials || deriveInitials(activeU.name);
+        pAv.style.background = activeU.color || PROFILE_COLORS[0].css;
+      }
+      if (pNm) pNm.textContent = activeU.shortName || activeU.name;
+    }
     const sBtn = document.getElementById('navSettingsBtn');
     if (sBtn) {
-      const u = getActiveProfile();
       sBtn.setAttribute('aria-expanded', hubSettingsOpen ? 'true' : 'false');
-      sBtn.title = `Cài đặt (${u.name})`;
+      sBtn.title = `Cài đặt (${activeU.name})`;
       sBtn.classList.toggle('is-active', hubSettingsOpen);
     }
     if (hubSettingsOpen) renderSettingsPopover();
@@ -7995,17 +8826,23 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
       </div>
 
       <div class="settings-sec">
-        <div class="settings-lbl">HỒ SƠ HỌC VIÊN (ĐỒNG BỘ RIÊNG 2 NGƯỜI)</div>
+        <div class="settings-lbl">HỒ SƠ HỌC VIÊN (${getAllProfileIds().length} HỒ SƠ · ĐỒNG BỘ RIÊNG)</div>
         <div class="settings-profile-row">
-          ${['bao', 'anh'].map((pid) => {
+          ${getAllProfileIds().map((pid) => {
             const p = PROFILE_USERS[pid];
+            if (!p) return '';
             const act = u.id === pid;
-            return `<button type="button" class="btn btn-xs ${act ? 'btn-primary' : ''}" style="flex:1;justify-content:center;" onclick="ETS.selectProfile('${pid}', true)">${icon('user')} ${esc(p.shortName)}</button>`;
+            return `<button type="button" class="btn btn-xs ${act ? 'btn-primary' : ''}" style="justify-content:center;" onclick="ETS.selectProfile('${escJsStr(pid)}', true)">${icon('user')} <span style="overflow:hidden;text-overflow:ellipsis;">${esc(p.shortName)}</span></button>`;
           }).join('')}
         </div>
-        <button type="button" class="btn btn-xs" style="width:100%;margin-top:6px;justify-content:center;" onclick="ETS.closeHubSettings();ETS.openProfileSwitcherModal(false)">
-          Xem chi tiết &amp; so sánh hồ sơ
-        </button>
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <button type="button" class="btn btn-xs btn-soft" style="flex:1;justify-content:center;" onclick="ETS.closeHubSettings();ETS.openCreateProfileModal()">
+            ${icon('plus')} Tạo hồ sơ mới
+          </button>
+          <button type="button" class="btn btn-xs" style="flex:1;justify-content:center;" onclick="ETS.closeHubSettings();ETS.openProfileSwitcherModal(false)">
+            Quản lý hồ sơ
+          </button>
+        </div>
       </div>
 
       <div class="settings-sec">
@@ -8460,7 +9297,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     const u = getActiveProfile();
     confirmModal({
       title: `Đặt Lại Tiến Độ: ${u.name}`,
-      message: `Bạn có chắc chắn muốn <strong>XÓA SẠCH</strong> toàn bộ tiến độ học từ vựng, lịch sử làm đề và ghi chú của hồ sơ <strong>${esc(u.name)}</strong> không? (Hồ sơ còn lại không bị ảnh hưởng).`,
+      message: `Bạn có chắc chắn muốn <strong>XÓA SẠCH</strong> toàn bộ tiến độ học từ vựng, lịch sử làm đề và ghi chú của hồ sơ <strong>${esc(u.name)}</strong> không? (Các hồ sơ khác hoàn toàn không bị ảnh hưởng).`,
       confirmText: 'Xóa sạch & Khởi động lại',
       cancelText: 'Giữ lại dữ liệu',
       danger: true,
@@ -8822,6 +9659,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
 
     let hasPickedProfile = false;
     try { hasPickedProfile = !!localStorage.getItem(PROFILE_KEY); } catch (e) {}
+    fetchCloudProfileRegistry();
     loadProfileFromServer(activeProfileId, { renderCurrent: true });
     if (!hasPickedProfile && !String(location.search || '').includes('noprofile')) {
       setTimeout(() => openProfileSwitcherModal(true), 80);
@@ -8838,7 +9676,10 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     startPronunciationCheck, stopAllAudio, applyHighlightsHtml, synthesizeClientPhraseIpa,
     lookupWordInDb, quickSaveLookedUpWord, saveHighlightedWordDirect, openModal, closeModal, openImageLightbox, showVocaLookupModal,
     openAddCustomWordModal, saveCustomWordFromModal, openGoalSettingsModal, saveGoalSettings,
-    selectProfile, openProfileSwitcherModal, getActiveProfile, registerTransientReset,
+    selectProfile, openProfileSwitcherModal, openCreateProfileModal, openEditProfileModal,
+    switchProfileModalTab, onProfileShortNameInput, updateProfileFormPreview, selectProfileFormColor, selectProfileFormScore,
+    submitProfileForm, copyProfileSyncCode, importProfileSyncCode, deleteCustomProfile,
+    getAllProfileIds, getActiveProfile, registerTransientReset,
     hideSelectionPopover, openFormulaWrongDrill,
     toggleVocaBookmark, setTheme, toggleTheme, setFontScale, stepFontScale, toggleBilingual, applyThemeAndBilingual,
     registerView, navigate, exportBackup, importBackup, resetAllData, init,
