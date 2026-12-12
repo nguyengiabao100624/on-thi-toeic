@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ETS TOEIC Studio (2026 &amp; 2025) — Ôn Cấp Tốc 30/11, 20 Đề &amp; Từ Điển Cụm Từ</title>
+  <title>ETS TOEIC Studio (2026 &amp; 2025) — Lộ Trình Ôn Thi Cá Nhân, 20 Đề &amp; Từ Điển Cụm Từ</title>
   <style>
 :root {
   --bg: #ffffff;
@@ -3936,7 +3936,9 @@ body.theme-dark .ets-booklet-page-img {
   margin-bottom: 18px;
   border: 1.5px solid var(--border-strong);
   border-left: 5px solid var(--primary);
+  color: var(--ink);
 }
+.sprint-hero.card h2, .sprint-mode-card h4 { color: var(--ink); }
 .sprint-hero-main {
   display: flex;
   align-items: center;
@@ -4070,6 +4072,79 @@ body.theme-dark .ets-booklet-page-img {
   border-radius: 8px;
   background: var(--surface-2);
 }
+.sprint-tier-bar {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 14px 0 12px;
+}
+.sprint-tier-pill {
+  flex: 1 1 148px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: var(--transition);
+}
+.sprint-tier-pill:hover { border-color: var(--primary); background: var(--surface-2); transform: translateY(-1px); }
+.sprint-tier-pill.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--shadow-sm); }
+.sprint-tier-pill.is-matched:not(.active) { border-style: dashed; border-color: var(--success); }
+.sprint-tier-range { font-size: 0.72rem; font-weight: 800; color: var(--ink-subtle); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.sprint-tier-pill.active .sprint-tier-range { color: var(--primary); }
+.sprint-tier-name { font-size: 0.85rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.sprint-strategy-strip {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.sprint-alert-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  border: 1.5px solid var(--warn);
+  color: var(--ink);
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+}
+.sprint-phase-hdr {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border-left: 4px solid var(--primary);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.sprint-countdown-pill { cursor: pointer; transition: transform 0.15s ease, background 0.15s ease; }
+.sprint-countdown-pill:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.24); }
+@media (max-width: 640px) {
+  .sprint-roadmap-list { grid-template-columns: 1fr; }
+  .sprint-tier-pill { flex: 1 1 calc(50% - 6px); min-width: 138px; padding: 8px 10px; }
+}
 .sprint-timer-track {
   width: 100%;
   height: 7px;
@@ -4086,7 +4161,9 @@ body.theme-dark .ets-booklet-page-img {
 @media screen and (max-width: 760px) {
   .sprint-hero:not(.card) { padding: 16px; gap: 12px; }
   .sprint-hero.card { padding: 14px; }
-  .sprint-countdown-box { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
+  .sprint-countdown-box { width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; padding: 11px 14px; text-align: left; }
+  .sprint-countdown-box > div { white-space: nowrap; }
+  .sprint-countdown-box .sprint-cd-big { font-size: 1.55rem !important; margin: 0 !important; }
   .sprint-countdown-pill { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
   .sprint-countdown-num { font-size: 1.65rem; }
   .sprint-roadmap-list { grid-template-columns: 1fr; }
@@ -4386,7 +4463,7 @@ body.theme-dark .ets-booklet-page-img {
     </div>
     <nav class="nav-tabs" aria-label="Điều hướng chính">
       <button class="nav-tab" data-route="home" onclick="ETS.navigate('home')"><span class="nav-ico" data-nav-icon="home"></span> <span class="lbl">Trang chủ</span></button>
-      <button class="nav-tab" data-route="sprint" onclick="ETS.navigate('sprint')"><span class="nav-ico" data-nav-icon="zap"></span> <span class="lbl">Cấp Tốc 30/11</span></button>
+      <button class="nav-tab" data-route="sprint" id="navSprintTab" onclick="ETS.navigate('sprint')"><span class="nav-ico" data-nav-icon="zap"></span> <span class="lbl">Lộ Trình Thi</span></button>
       <button class="nav-tab" data-route="voca-hub" onclick="ETS.navigate('voca-hub')"><span class="nav-ico" data-nav-icon="voca"></span> <span class="lbl">VOCA &amp; Cụm Từ</span></button>
       <button class="nav-tab" data-route="synonyms" onclick="ETS.navigate('synonyms')"><span class="nav-ico" data-nav-icon="swap"></span> <span class="lbl">Đồng Nghĩa IIG</span></button>
       <button class="nav-tab" data-route="test-hub" onclick="ETS.navigate('test-hub')"><span class="nav-ico" data-nav-icon="tests"></span> <span class="lbl">Kho Đề (20 Tests)</span></button>
@@ -5683,6 +5760,74 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
+  function addDaysIso(baseIso, deltaDays) {
+    const parts = String(baseIso || todayStr()).split('-').map(Number);
+    const dt = new Date(parts[0] || new Date().getFullYear(), (parts[1] || 1) - 1, (parts[2] || 1) + (Number(deltaDays) || 0));
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatDateVn(isoStr) {
+    const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : String(isoStr || '');
+  }
+
+  function formatDayMonth(isoStr) {
+    const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}/${m[2]}` : String(isoStr || '');
+  }
+
+  function getDefaultExamDate() {
+    return addDaysIso(todayStr(), 30);
+  }
+
+  const SPRINT_TIER_DEFS = [
+    { id: 't1_ultra', minDays: 0, maxDays: 7, rangeLabel: '0 – 7 ngày', shortName: 'Siêu Tốc Giờ G', fullName: 'Siêu Tốc Nước Rút (1–7 Ngày Cuối)', heroTag: 'SIÊU TỐC GIỜ G', tone: 'danger', defaultSpan: 7, desc: 'Tập trung 100% phần ăn điểm nhanh nhất trước giờ G: Speed Blitz Part 5, Bẫy Part 2, 255 Đồng Nghĩa IIG, Phẫu thuật Lỗi sai & Tổng duyệt.' },
+    { id: 't2_sprint', minDays: 8, maxDays: 15, rangeLabel: '8 – 15 ngày', shortName: 'Nước Rút 2 Tuần', fullName: 'Nước Rút 2 Tuần (8–15 Ngày)', heroTag: 'CHIẾN DỊCH NƯỚC RÚT', tone: 'warn', defaultSpan: 12, desc: 'Lộ trình 4 chặng tinh gọn: Khóa nền P1–P2–P5 → Bứt phá P3–P4–P7 đơn/kép/ba → Thi thử 120p & Vá lỗ hổng → Điểm rơi phong độ.' },
+    { id: 't3_month', minDays: 16, maxDays: 30, rangeLabel: '16 – 30 ngày', shortName: 'Tăng Tốc 1 Tháng', fullName: 'Tăng Tốc 1 Tháng (16–30 Ngày)', heroTag: 'TĂNG TỐC 1 THÁNG', tone: 'primary', defaultSpan: 24, desc: 'Phủ chắc 49 chuyên đề công thức, 800+ từ VOCA SRS, 255 Đồng Nghĩa IIG, luyện chuyên sâu từng Part ETS 2026/2025 & 4–5 đề Full Test.' },
+    { id: 't4_twomonth', minDays: 31, maxDays: 60, rangeLabel: '31 – 60 ngày', shortName: 'Chinh Phục 2 Tháng', fullName: 'Chinh Phục 2 Tháng (31–60 Ngày)', heroTag: 'CHINH PHỤC 2 THÁNG', tone: 'accent', defaultSpan: 45, desc: 'Lộ trình 8 tuần bài bản: Xây gốc Ngữ pháp & Từ vựng → Nghe sâu Cloze/Bảng biểu P1–P4 → Đọc tốc độ P5–P7 → 6–8 Full Test CBT & OMR.' },
+    { id: 't5_long', minDays: 61, maxDays: 99999, rangeLabel: '> 60 ngày', shortName: 'Toàn Diện Dài Hạn', fullName: 'Toàn Diện Dài Hạn (60+ Ngày)', heroTag: 'LỘ TRÌNH TOÀN DIỆN', tone: 'success', defaultSpan: 90, desc: 'Chiến lược 5 giai đoạn bền vững: Làm chủ trọn 1.600 VOCA SRS, 49 công thức, 255 Đồng Nghĩa IIG và thực chiến trọn bộ 20 đề ETS 2026 & 2025.' },
+  ];
+
+  function getSprintTierMeta(daysLeft) {
+    const d = Math.max(0, Number(daysLeft) || 0);
+    return SPRINT_TIER_DEFS.find((t) => d >= t.minDays && d <= t.maxDays) || SPRINT_TIER_DEFS[SPRINT_TIER_DEFS.length - 1];
+  }
+
+  function getExamCountdownInfo(dailyObj) {
+    const rawDate = dailyObj && dailyObj.examDate;
+    const examStr = /^\d{4}-\d{2}-\d{2}$/.test(String(rawDate || '')) ? String(rawDate) : getDefaultExamDate();
+    const todayIso = todayStr();
+    const tParts = todayIso.split('-').map(Number);
+    const eParts = examStr.split('-').map(Number);
+    const todayMs = new Date(tParts[0], tParts[1] - 1, tParts[2]).getTime();
+    const examMs = new Date(eParts[0], eParts[1] - 1, eParts[2]).getTime();
+    const rawDiff = Math.round((examMs - todayMs) / 86400000);
+    const daysLeft = Math.max(0, rawDiff);
+    const tier = getSprintTierMeta(daysLeft);
+    return {
+      todayIso,
+      examStr,
+      examShort: formatDayMonth(examStr),
+      examFull: formatDateVn(examStr),
+      rawDiff,
+      daysLeft,
+      isPast: rawDiff < 0,
+      isExamDay: rawDiff === 0,
+      tier
+    };
+  }
+
+  function getDailyRecommendedTargets(daysLeft, targetScore) {
+    const d = Math.max(0, Number(daysLeft) || 0);
+    const sc = Number(targetScore) || 750;
+    const highBoost = sc >= 850 ? 5 : 0;
+    if (d <= 7) return { voca: 30, lc: 25 + highBoost, rc: 25 + highBoost, formula: 2 };
+    if (d <= 15) return { voca: 25, lc: 20 + highBoost, rc: 20 + highBoost, formula: 2 };
+    if (d <= 30) return { voca: 20, lc: 15 + highBoost, rc: 15 + highBoost, formula: 1 };
+    if (d <= 60) return { voca: 15, lc: 15 + highBoost, rc: 15 + highBoost, formula: 1 };
+    return { voca: 15, lc: 10 + highBoost, rc: 10 + highBoost, formula: 1 };
+  }
+
   const PROFILE_KEY = 'ets2026_active_profile';
   const CUSTOM_PROFILES_KEY = 'ets2026_custom_profiles_v1';
   const DELETED_PROFILES_KEY = 'ets2026_deleted_profiles_v1';
@@ -5882,7 +6027,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
       },
       daily: {
         targetScore: 750,
-        examDate: '2026-11-30',
+        examDate: getDefaultExamDate(),
         streak: 1,
         lastDate: todayStr(),
         today: { date: todayStr(), voca: 0, lc: 0, rc: 0, formula: 0 }
@@ -6048,8 +6193,8 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     const def = defaultState();
     const s = rawObj || {};
     const mergedDaily = { ...def.daily, ...(s.daily || {}), today: { ...def.daily.today, ...((s.daily && s.daily.today) || {}) } };
-    if (!mergedDaily.examDate || mergedDaily.examDate === '2026-12-31') {
-      mergedDaily.examDate = '2026-11-30';
+    if (!mergedDaily.examDate || !/^\d{4}-\d{2}-\d{2}$/.test(String(mergedDaily.examDate))) {
+      mergedDaily.examDate = getDefaultExamDate();
     }
     const merged = {
       ...def,
@@ -6737,7 +6882,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     const initShort = editing ? editing.shortName : '';
     const initCol = getProfileColorObj(profileModalState.colorId || (editing && editing.colorId) || 'indigo');
     const initScore = Number(profileModalState.targetScore) || (editing && editing.targetScore) || 750;
-    const initExamDate = (editing && editing.examDate) || '';
+    const initExamDate = (editing && editing.examDate) || getDefaultExamDate();
     const previewName = initName || 'Tên người học mới';
     const previewShort = initShort || deriveShortName(previewName);
     const previewInit = initName ? deriveInitials(initName) : 'HV';
@@ -7047,7 +7192,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     const randSuffix = Math.random().toString(36).slice(2, 6);
     const newId = `u_${nowTs.toString(36)}_${randSuffix}`;
     const targetScore = Math.max(200, Math.min(990, Number(profileModalState.targetScore) || 750));
-    const examDate = dateEl && /^\d{4}-\d{2}-\d{2}$/.test(dateEl.value) ? dateEl.value : '';
+    const examDate = dateEl && /^\d{4}-\d{2}-\d{2}$/.test(dateEl.value) ? dateEl.value : getDefaultExamDate();
     const record = sanitizeCustomProfileRecord({
       id: newId,
       name: fullName,
@@ -8585,6 +8730,11 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
 
   function pickCalDate(ds) {
     calSelectedDate = ds;
+    const parts = String(ds || '').split('-').map(Number);
+    if (parts[0] && parts[1]) {
+      calYear = parts[0];
+      calMonth = parts[1] - 1;
+    }
     const inp = document.getElementById('goalDateHidden');
     if (inp) inp.value = ds;
     const box = document.getElementById('customCalBox');
@@ -8593,13 +8743,13 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
 
   function openGoalSettingsModal() {
     const d = state.daily || defaultState().daily;
-    calSelectedDate = d.examDate || '2026-12-31';
+    calSelectedDate = d.examDate || getDefaultExamDate();
     const parts = calSelectedDate.split('-').map(Number);
-    calYear = parts[0] || 2026;
-    calMonth = (parts[1] ? parts[1] - 1 : 11);
+    calYear = parts[0] || new Date().getFullYear();
+    calMonth = (parts[1] ? parts[1] - 1 : new Date().getMonth());
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong>${icon('target')} Thiết Lập Mục Tiêu Điểm TOEIC & Ngày Thi</strong>
+        <strong>${icon('target')} Thiết Lập Mục Tiêu Điểm TOEIC &amp; Ngày Thi</strong>
         <button class="btn btn-sm" onclick="ETS.closeModal()">${icon('close')} Đóng</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;">
@@ -8611,13 +8761,25 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
           <input id="goalScoreInp" type="number" min="300" max="990" step="5" class="input" style="width:100%;" value="${d.targetScore || 750}">
         </div>
         <div>
-          <label style="font-size:0.8667rem;font-weight:700;">Ngày thi dự kiến:</label>
+          <label style="font-size:0.8667rem;font-weight:700;">Ngày thi dự kiến (lộ trình sẽ tự động điều chỉnh theo số ngày đếm ngược):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">
+            ${[
+              { d: 7, lbl: '+7 ngày (Siêu tốc)' },
+              { d: 14, lbl: '+14 ngày (2 tuần)' },
+              { d: 30, lbl: '+30 ngày (1 tháng)' },
+              { d: 60, lbl: '+60 ngày (2 tháng)' },
+              { d: 90, lbl: '+90 ngày (Dài hạn)' }
+            ].map((q) => {
+              const iso = addDaysIso(todayStr(), q.d);
+              return `<button type="button" class="btn btn-xs btn-soft" onclick="ETS.pickCalDate('${iso}')">${q.lbl}</button>`;
+            }).join('')}
+          </div>
           <input id="goalDateHidden" type="hidden" value="${esc(calSelectedDate)}">
           <div id="customCalBox" class="cal-widget">${buildCalGridHtml()}</div>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button class="btn btn-sm" onclick="ETS.closeModal()">Hủy</button>
-          <button class="btn btn-primary btn-sm" onclick="ETS.saveGoalSettings()">${icon('save')} Lưu Mục Tiêu</button>
+          <button class="btn btn-primary btn-sm" onclick="ETS.saveGoalSettings()">${icon('save')} Lưu &amp; Cập Nhật Lộ Trình</button>
         </div>
       </div>
     `);
@@ -8625,13 +8787,17 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
 
   function saveGoalSettings() {
     const sc = Math.max(300, Math.min(990, Number(document.getElementById('goalScoreInp')?.value) || 750));
-    const dt = document.getElementById('goalDateHidden')?.value || calSelectedDate || '2026-12-31';
+    const dt = document.getElementById('goalDateHidden')?.value || calSelectedDate || getDefaultExamDate();
     state.daily.targetScore = sc;
     state.daily.examDate = dt;
     saveState();
     closeModal();
-    toast(`Đã cập nhật mục tiêu: ${sc} điểm TOEIC (${dt})!`);
+    if (ETS.setSprintPreviewTier) ETS.setSprintPreviewTier(null, true);
+    const cd = getExamCountdownInfo(state.daily);
+    renderNavState();
+    toast(`Đã cập nhật mục tiêu ${sc}đ · Thi ${cd.examFull} (${cd.daysLeft} ngày — ${cd.tier.shortName})!`);
     if (state.route === 'home') renderHome();
+    else if (state.route === 'sprint') navigate('sprint', { _fromSync: true });
   }
 
   function toggleVocaBookmark(uid) {
@@ -8773,6 +8939,13 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     if (fLbl) {
       const tCount = (DB.formulasRich && Array.isArray(DB.formulasRich.parsed) && DB.formulasRich.parsed.length) || 49;
       fLbl.textContent = `Công Thức (${tCount})`;
+    }
+    const spTab = document.getElementById('navSprintTab');
+    if (spTab) {
+      const cdNav = getExamCountdownInfo(state.daily);
+      spTab.title = cdNav.isPast
+        ? `Lộ trình ôn thi (Ngày thi cũ ${cdNav.examFull} đã qua — bấm để chọn ngày mới)`
+        : `Lộ trình ${cdNav.tier.shortName} · Còn ${cdNav.daysLeft} ngày tới kì thi ${cdNav.examFull}`;
     }
     const activeU = getActiveProfile();
     const pBtn = document.getElementById('navProfileBtn');
@@ -8950,7 +9123,9 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     const lastSrcLabel = lastAttempt ? ((lastAttempt.source === 'omr' || lastAttempt.mode === 'omr-paper' || String(lastAttempt.id || '').startsWith('OMR_')) ? 'OMR' : 'Online') : '';
     const d = state.daily || defaultState().daily;
     const td = d.today || { voca: 0, lc: 0, rc: 0, formula: 0 };
-    const daysLeft = Math.max(0, Math.ceil((new Date(d.examDate || '2026-11-30') - new Date()) / 86400000));
+    const cd = getExamCountdownInfo(d);
+    const daysLeft = cd.daysLeft;
+    const rec = getDailyRecommendedTargets(daysLeft, d.targetScore);
     const totalTestsCount = Object.keys(DB.testsMeta || {}).length || 20;
     const totalQuestionsPool = totalTestsCount * 200;
 
@@ -8958,22 +9133,22 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
       <div class="sprint-hero" style="margin-bottom:16px;">
         <div style="flex:1 1 360px;min-width:0;">
           <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.18);font-size:0.75rem;font-weight:800;margin-bottom:8px;">
-            ${icon('zap')} CHIẾN DỊCH NƯỚC RÚT KÌ THI 30/11
+            ${icon('zap')} ${esc(cd.tier.heroTag)} · KÌ THI ${esc(cd.examFull)}
           </div>
-          <h2 style="margin:0 0 6px;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:900;line-height:1.25;">Trung Tâm Ôn Cấp Tốc 30/11 · Tăng Tốc Điểm Thực Chiến</h2>
-          <p style="margin:0 0 12px;font-size:0.9rem;opacity:0.94;line-height:1.52;">Luyện phản xạ Part 5 20s/câu, 60 cặp Paraphrase kinh điển Part 3–4–7, bẫy câu hỏi gián tiếp Part 2 và lộ trình 12 ngày chuẩn hóa theo đề ETS 2026 &amp; 2025.</p>
+          <h2 style="margin:0 0 6px;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:900;line-height:1.25;">Lộ Trình ${esc(cd.tier.shortName)} · Mục Tiêu ${d.targetScore || 750}+ TOEIC</h2>
+          <p style="margin:0 0 12px;font-size:0.9rem;opacity:0.94;line-height:1.52;">${esc(cd.tier.desc)}</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm btn-hero-white" onclick="ETS.navigate('sprint')">${icon('zap')} Vào Ôn Cấp Tốc 30/11 ${icon('arrow-right')}</button>
+            <button class="btn btn-sm btn-hero-white" onclick="ETS.navigate('sprint')">${icon('zap')} Mở Lộ Trình (${esc(cd.tier.rangeLabel)}) ${icon('arrow-right')}</button>
             <button class="btn btn-sm btn-hero-ghost" onclick="ETS.navigate('synonyms')">${icon('swap')} Học 255 Đồng Nghĩa IIG</button>
             <button class="btn btn-sm btn-hero-ghost" onclick="ETS.setTestSeries && ETS.setTestSeries('2025'); ETS.navigate('test-hub');">${icon('tests')} Mở Bộ Đề ETS 2025 (10 Tests)</button>
           </div>
         </div>
-        <div class="sprint-countdown-pill">
+        <div class="sprint-countdown-pill" onclick="ETS.openGoalSettingsModal()" title="Bấm để đổi ngày thi hoặc mục tiêu điểm">
           <div>
-            <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;opacity:0.9;">Đếm ngược 30/11</div>
+            <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;opacity:0.9;">${cd.isPast ? 'Đã qua mốc cũ' : `Đếm ngược ${esc(cd.examShort)}`}</div>
             <div class="sprint-countdown-num">${daysLeft} <span style="font-size:0.95rem;font-weight:700;">ngày</span></div>
           </div>
-          <div style="font-size:0.78rem;opacity:0.92;margin-top:4px;">Mục tiêu: <strong>${d.targetScore || 750}+</strong></div>
+          <div style="font-size:0.78rem;opacity:0.92;margin-top:4px;">Mục tiêu: <strong>${d.targetScore || 750}+</strong> · Đổi lịch ${icon('edit')}</div>
         </div>
       </div>
 
@@ -8982,37 +9157,37 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
           <div>
             <h3 style="margin:0;font-size:1.0667rem;font-weight:800;">${icon('target')} Lộ Trình Học Hôm Nay &amp; Mục Tiêu Cá Nhân</h3>
             <div style="font-size:0.8333rem;color:var(--ink-muted);margin-top:2px;">
-              Chuỗi học liên tiếp: <strong style="color:var(--warn);">${icon('flame')} ${d.streak || 1} ngày</strong> · Mục tiêu: <strong style="color:var(--primary);">${d.targetScore || 750} / 990</strong> (Còn <strong>${daysLeft}</strong> ngày tới kì thi ${esc(d.examDate || '2026-11-30')})
+              Chuỗi học liên tiếp: <strong style="color:var(--warn);">${icon('flame')} ${d.streak || 1} ngày</strong> · Mục tiêu: <strong style="color:var(--primary);">${d.targetScore || 750} / 990</strong> (${cd.isPast ? `<strong style="color:var(--danger);">Ngày thi ${esc(cd.examFull)} đã qua — Hãy chọn ngày mới</strong>` : `Còn <strong>${daysLeft}</strong> ngày tới kì thi ${esc(cd.examFull)} · <strong>${esc(cd.tier.shortName)}</strong>`})
             </div>
           </div>
-          <button class="btn btn-xs" onclick="ETS.openGoalSettingsModal()">${icon('sliders')} Đổi mục tiêu (${d.targetScore || 750}đ)</button>
+          <button class="btn btn-xs" onclick="ETS.openGoalSettingsModal()">${icon('sliders')} Đổi mục tiêu &amp; ngày thi</button>
         </div>
         <div class="goal-grid">
-          <div class="goal-task-card ${td.voca >= 20 ? 'done' : ''}">
+          <div class="goal-task-card ${td.voca >= rec.voca ? 'done' : ''}">
             <div>
-              <div style="font-size:0.8667rem;font-weight:800;">${td.voca >= 20 ? icon('check-circle') : icon('voca')} Học 20 Từ / Cụm Từ</div>
-              <div style="font-size:0.7667rem;color:var(--ink-subtle);">Hôm nay: <strong>${td.voca} / 20</strong> lượt</div>
+              <div style="font-size:0.8667rem;font-weight:800;">${td.voca >= rec.voca ? icon('check-circle') : icon('voca')} Học ${rec.voca} Từ / Cụm Từ</div>
+              <div style="font-size:0.7667rem;color:var(--ink-subtle);">Hôm nay: <strong>${td.voca} / ${rec.voca}</strong> lượt</div>
             </div>
             <button class="btn btn-xs btn-primary" onclick="ETS.navigate('voca-hub')">Học ngay</button>
           </div>
-          <div class="goal-task-card ${td.lc >= 15 ? 'done' : ''}">
+          <div class="goal-task-card ${td.lc >= rec.lc ? 'done' : ''}">
             <div>
-              <div style="font-size:0.8667rem;font-weight:800;">${td.lc >= 15 ? icon('check-circle') : icon('headphones')} Luyện 15 Câu Nghe LC</div>
-              <div style="font-size:0.7667rem;color:var(--ink-subtle);">Hôm nay: <strong>${td.lc} / 15</strong> câu</div>
+              <div style="font-size:0.8667rem;font-weight:800;">${td.lc >= rec.lc ? icon('check-circle') : icon('headphones')} Luyện ${rec.lc} Câu Nghe LC</div>
+              <div style="font-size:0.7667rem;color:var(--ink-subtle);">Hôm nay: <strong>${td.lc} / ${rec.lc}</strong> câu</div>
             </div>
             <button class="btn btn-xs btn-primary" onclick="ETS.launchTestPractice('T01', { part: 1 })">Luyện LC</button>
           </div>
-          <div class="goal-task-card ${td.rc >= 15 ? 'done' : ''}">
+          <div class="goal-task-card ${td.rc >= rec.rc ? 'done' : ''}">
             <div>
-              <div style="font-size:0.8667rem;font-weight:800;">${td.rc >= 15 ? icon('check-circle') : icon('file-text')} Luyện 15 Câu Đọc RC</div>
-              <div style="font-size:0.7667rem;color:var(--ink-subtle);">Hôm nay: <strong>${td.rc} / 15</strong> câu</div>
+              <div style="font-size:0.8667rem;font-weight:800;">${td.rc >= rec.rc ? icon('check-circle') : icon('file-text')} Luyện ${rec.rc} Câu Đọc RC</div>
+              <div style="font-size:0.7667rem;color:var(--ink-subtle);">Hôm nay: <strong>${td.rc} / ${rec.rc}</strong> câu</div>
             </div>
             <button class="btn btn-xs btn-primary" onclick="ETS.launchTestPractice('T01', { part: 5 })">Luyện RC</button>
           </div>
-          <div class="goal-task-card ${td.formula >= 1 ? 'done' : ''}">
+          <div class="goal-task-card ${td.formula >= rec.formula ? 'done' : ''}">
             <div>
-              <div style="font-size:0.8667rem;font-weight:800;">${td.formula >= 1 ? icon('check-circle') : icon('formulas')} Ôn 1 Chuyên Đề Mẹo</div>
-              <div style="font-size:0.7667rem;color:var(--ink-subtle);">Hôm nay: <strong>${td.formula} / 1</strong> chuyên đề</div>
+              <div style="font-size:0.8667rem;font-weight:800;">${td.formula >= rec.formula ? icon('check-circle') : icon('formulas')} Ôn ${rec.formula} Chuyên Đề Mẹo</div>
+              <div style="font-size:0.7667rem;color:var(--ink-subtle);">Hôm nay: <strong>${td.formula} / ${rec.formula}</strong> chuyên đề</div>
             </div>
             <button class="btn btn-xs btn-primary" onclick="ETS.navigate('formulas')">Ôn mẹo</button>
           </div>
@@ -9046,10 +9221,10 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
         <div class="card portal-card" onclick="ETS.navigate('sprint')">
           <div>
             <div class="portal-icon" style="background:var(--warn-soft);color:var(--warn);">${icon('zap')}</div>
-            <div class="portal-title">Ôn Cấp Tốc 30/11</div>
-            <p class="portal-desc">Speed Blitz Part 5 (20s), 60 cặp Paraphrase, bẫy Part 2 &amp; lộ trình 12 ngày.</p>
+            <div class="portal-title">Lộ Trình ${esc(cd.tier.shortName)}</div>
+            <p class="portal-desc">Tự điều chỉnh theo đếm ngược ${daysLeft} ngày (${esc(cd.tier.rangeLabel)}): Speed Blitz Part 5, 60 Paraphrase, Bẫy Part 2 &amp; kế hoạch từng chặng.</p>
           </div>
-          <span class="badge badge-warn">Tăng tốc ngay ${icon('arrow-right')}</span>
+          <span class="badge badge-warn">Mở lộ trình ${icon('arrow-right')}</span>
         </div>
 
         <div class="card portal-card" onclick="ETS.navigate('voca-hub')">
@@ -9667,7 +9842,8 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
   }
 
   return {
-    DB, PART_RANGES, FONT_SCALES, FONT_SCALE_LABELS, TTS_VOICES, ensureTestLoaded,
+    DB, PART_RANGES, FONT_SCALES, FONT_SCALE_LABELS, TTS_VOICES, SPRINT_TIER_DEFS, ensureTestLoaded,
+    todayStr, addDaysIso, formatDateVn, formatDayMonth, getDefaultExamDate, getSprintTierMeta, getExamCountdownInfo, getDailyRecommendedTargets,
     state, saveState, trackDailyProgress, esc, escJsStr, fmtTime, shuffleArr, getQPart, getPageNumForQ,
     scaledToeicSection, getCefrProfile, toast, renderCustomSelect, toggleCustomSelect, pickCustomSelect,
     confirmModal, runConfirmModalAction, stepCalMonth, pickCalDate,
@@ -13626,124 +13802,543 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     { id: 'pp60', src: 'spotlights / features local artists', ans: 'showcases regional talent', vi: 'trưng bày, tôn vinh nghệ sĩ địa phương', cat: 'Sự kiện' },
   ];
 
-  // 12-Day Intensive Roadmap (Nov 18 -> Nov 30)
-  const SPRINT_DAYS = [
-    {
-      day: 1, date: '18/11', phase: 'Chặng 1 · Khóa Điểm Nền & Phản Xạ (Ngày 1–3)',
-      title: 'Chẩn đoán điểm yếu & Phản xạ Từ loại Part 5 (20s/câu)',
-      tip: 'Quy tắc Hackers 20 giây: Dạng Từ loại (N/V/Adj/Adv) nhìn ngay 2 từ sát chỗ trống, tuyệt đối không dịch cả câu!',
-      tasks: [
-        { id: 'd1_t1', label: 'Chạy 20 câu Part 5 Speed Blitz (Tập phản xạ < 20s)', action: "ETS.startSprintDrill('blitz')" },
-        { id: 'd1_t2', label: 'Ôn Công thức Chuyên đề Từ loại & Đại từ + Làm bài tập', action: "ETS.navigate('formulas'); if(ETS.selectFormulaTopic) ETS.selectFormulaTopic(0);" },
-        { id: 'd1_t3', label: 'Thuộc 20 cặp Paraphrase TOEIC cốt lõi đầu tiên', action: "ETS.startSprintDrill('paraphrase')" },
-      ]
-    },
-    {
-      day: 2, date: '19/11', phase: 'Chặng 1 · Khóa Điểm Nền & Phản Xạ (Ngày 1–3)',
-      title: 'Diệt gọn Bẫy Hỏi – Đáp Part 2 (25 câu ăn điểm chắc)',
-      tip: 'Bắt chặt từ để hỏi đầu tiên (Who/When/Where/Why/How). Loại ngay đáp án lặp lại từ đồng âm (Similar Sound) và Yes/No cho câu Wh-!',
-      tasks: [
-        { id: 'd2_t1', label: 'Luyện 20 câu Phản xạ Bẫy Part 2 & Đáp án gián tiếp', action: "ETS.startSprintDrill('p2trap')" },
-        { id: 'd2_t2', label: 'Làm trọn Part 1 + Part 2 Đề T01 (Luyện bắt từ khóa)', action: "ETS.launchTestPractice('T01', { part: 2 })" },
-        { id: 'd2_t3', label: 'Học 40 từ vựng LC trọng tâm qua Flashcard SRS', action: "ETS.openVocaSetupModal('fc1', { section: 'LC', batchSize: 40 })" },
-      ]
-    },
-    {
-      day: 3, date: '20/11', phase: 'Chặng 1 · Khóa Điểm Nền & Phản Xạ (Ngày 1–3)',
-      title: 'Chia Động Từ, Giới Từ & Liên Từ (Part 5 & Part 6)',
-      tip: 'Phân biệt nhanh Liên từ (+ S + V: although, because, provided that) và Giới từ (+ Cụm N/V-ing: despite, due to, prior to).',
-      tasks: [
-        { id: 'd3_t1', label: 'Chạy 20 câu Part 5 Speed Blitz (Động từ & Liên từ)', action: "ETS.startSprintDrill('blitz')" },
-        { id: 'd3_t2', label: 'Luyện trọn 30 câu Part 5 + 16 câu Part 6 Đề T02', action: "ETS.launchTestPractice('T02', { part: 5 })" },
-        { id: 'd3_t3', label: 'Ôn 40 từ vựng RC qua chế độ Điền khuyết ngữ cảnh (Cloze)', action: "ETS.openVocaSetupModal('cloze', { section: 'RC', batchSize: 30 })" },
-      ]
-    },
-    {
-      day: 4, date: '21/11', phase: 'Chặng 2 · Bứt Phá Điểm Số Cao Part 3, 4 & 7 (Ngày 4–7)',
-      title: 'Kỹ thuật Đọc Trước Câu Hỏi (Previewing) Part 3 Hội Thoại',
-      tip: 'Nguyên tắc vàng 69 câu Part 3–4: Đọc trước 3 câu hỏi khi băng đọc hướng dẫn; audio dứt câu 34 là mắt phải nhảy sang đọc câu 35 ngay!',
-      tasks: [
-        { id: 'd4_t1', label: 'Luyện phản xạ Trắc nghiệm Paraphrase TOEIC (30 cặp)', action: "ETS.startSprintDrill('paraphrase_quiz')" },
-        { id: 'd4_t2', label: 'Làm 39 câu Part 3 Đề T02 (Tập đọc trước câu hỏi & đồ thị)', action: "ETS.launchTestPractice('T02', { part: 3 })" },
-        { id: 'd4_t3', label: 'Nghe chép / Điền từ Script những đoạn hội thoại bị sai', action: "ETS.navigate('notebook')" },
-      ]
-    },
-    {
-      day: 5, date: '22/11', phase: 'Chặng 2 · Bứt Phá Điểm Số Cao Part 3, 4 & 7 (Ngày 4–7)',
-      title: 'Làm chủ Part 4 Bài Nói Ngắn & Biểu Bảng Kèm Theo',
-      tip: 'Câu hỏi Kèm Biểu Bảng (Graphic): Xem cột thông tin KHÔNG bị hỏi (ví dụ băng đọc tên món hàng → mắt nhìn cột Giá tiền chọn ngay)!',
-      tasks: [
-        { id: 'd5_t1', label: 'Làm trọn 30 câu Part 4 Đề T03 (Thông báo, Tin nhắn thoại)', action: "ETS.launchTestPractice('T03', { part: 4 })" },
-        { id: 'd5_t2', label: 'Chạy 20 câu Part 5 Speed Blitz giữ nhịp ngữ pháp', action: "ETS.startSprintDrill('blitz')" },
-        { id: 'd5_t3', label: 'Học 50 từ vựng mới bằng Flashcard + Audio chuẩn ETS', action: "ETS.openVocaSetupModal('fc1', { status: 'UNSEEN', batchSize: 50 })" },
-      ]
-    },
-    {
-      day: 6, date: '23/11', phase: 'Chặng 2 · Bứt Phá Điểm Số Cao Part 3, 4 & 7 (Ngày 4–7)',
-      title: 'Chiến thuật Scanning Đoạn Đơn Part 7 (Câu 147–175)',
-      tip: 'Đọc câu hỏi trước → Bắt từ khóa (Tên riêng, Ngày giờ, Con số) → Quét tìm đúng dòng chứa bằng chứng, không đọc lan man từ đầu!',
-      tasks: [
-        { id: 'd6_t1', label: 'Luyện Part 7 Đề T03 (Bật kiểm tra bằng chứng màu vàng)', action: "ETS.launchTestPractice('T03', { part: 7 })" },
-        { id: 'd6_t2', label: 'Bôi đen & lưu ít nhất 10 Cụm từ / Collocations hay gặp vào Kho Từ', action: "ETS.navigate('voca-hub')" },
-        { id: 'd6_t3', label: 'Luyện Trắc nghiệm Paraphrase TOEIC (Tăng tốc đọc hiểu)', action: "ETS.startSprintDrill('paraphrase_quiz')" },
-      ]
-    },
-    {
-      day: 7, date: '24/11', phase: 'Chặng 2 · Bứt Phá Điểm Số Cao Part 3, 4 & 7 (Ngày 4–7)',
-      title: 'Giải mã Đoạn Kép & Đoạn Ba Part 7 (Cross-Reference Q176–200)',
-      tip: 'Câu liên kết 2–3 văn bản luôn nối qua 1 cầu chung (Mã đơn hàng, Tên người gửi, Ngày giao, Mức giảm giá). Tìm điểm nối là ra đáp án!',
-      tasks: [
-        { id: 'd7_t1', label: 'Thi Thật Full 120 Phút Đề T04 (Canh chuẩn Part 5+6 ≤ 20 phút)', action: "ETS.openPreExamModal('T04')" },
-        { id: 'd7_t2', label: 'Phẫu thuật toàn bộ câu sai vừa thi xong trong Sổ Lỗi Sai', action: "ETS.startSprintDrill('mistakes')" },
-      ]
-    },
-    {
-      day: 8, date: '25/11', phase: 'Chặng 3 · Thi Thử Áp Lực Thật & Vá Lỗ Hổng (Ngày 8–10)',
-      title: 'Luyện Đề Thực Chiến & Vá Chuyên Sâu Part Yếu Nhất',
-      tip: 'Một đề được chữa kỹ 100% lỗi sai giúp tăng điểm gấp 3 lần việc làm 3 đề liên tiếp mà không xem lại giải thích!',
-      tasks: [
-        { id: 'd8_t1', label: 'Chạy Phẫu thuật Câu Sai & Chạy 20 câu Speed Blitz', action: "ETS.startSprintDrill('mistakes')" },
-        { id: 'd8_t2', label: 'Thử sức Đề Bộ ETS 2025 / Vol.4 hoặc Đề T05 ETS 2026', action: "ETS.navigate('test-hub')" },
-        { id: 'd8_t3', label: 'Ôn toàn bộ Từ & Cụm từ Đến Hạn SRS hôm nay', action: "ETS.openVocaSetupModal('fc1', { status: 'SRS_DUE', batchSize: 50 })" },
-      ]
-    },
-    {
-      day: 9, date: '26/11', phase: 'Chặng 3 · Thi Thử Áp Lực Thật & Vá Lỗ Hổng (Ngày 8–10)',
-      title: 'Mô phỏng Phòng Thi Thật 120 Phút (Rèn sức bền 200 câu)',
-      tip: 'Nếu kẹt quá 30 giây ở 1 câu Part 5, khoanh dứt khoát và Cắm cờ đi tiếp để bảo vệ trọn 55 phút vàng cho Part 7!',
-      tasks: [
-        { id: 'd9_t1', label: 'Thi Thật 120 Phút Đề T06 (Không dừng giữa chừng)', action: "ETS.openPreExamModal('T06')" },
-        { id: 'd9_t2', label: 'Luyện 20 câu Phản xạ Bẫy Part 2 giữ tai nghe nhạy', action: "ETS.startSprintDrill('p2trap')" },
-      ]
-    },
-    {
-      day: 10, date: '27/11', phase: 'Chặng 3 · Thi Thử Áp Lực Thật & Vá Lỗ Hổng (Ngày 8–10)',
-      title: 'Tổng rà soát Bộ 199 Câu Part 5 Kinh Điển & Sổ Từ Khó',
-      tip: 'Quét sạch các bẫy kinh điển: Đại từ phản thân, Phân từ rút gọn (V-ing / V-ed), Đảo ngữ câu điều kiện (Should / Were / Had).',
-      tasks: [
-        { id: 'd10_t1', label: 'Luyện Bộ 199 Câu Part 5 Trọng Tâm (Mục Bài tập thực chiến)', action: "if(ETS.selectFormulaTopic){ETS.selectFormulaTopic(48);} if(ETS.setFormulaViewMode){ETS.setFormulaViewMode('drill');} ETS.navigate('formulas');" },
-        { id: 'd10_t2', label: 'Ôn toàn bộ Từ khó đã gắn dấu ★ & Cụm từ Của Tôi', action: "ETS.openVocaSetupModal('quiz', { status: 'BOOKMARKED', batchSize: 50 })" },
-      ]
-    },
-    {
-      day: 11, date: '28/11', phase: 'Chặng 4 · Điểm Rơi Phong Độ Trước Ngày Thi (28–30/11)',
-      title: 'Đề Tổng Duyệt Cuối Cùng & Cân Chỉnh Nhịp Sinh Học',
-      tip: 'Làm đề vào đúng khung giờ ca thi thật của bạn ngày 30/11 để não bộ quen trạng thái tập trung cao nhất!',
-      tasks: [
-        { id: 'd11_t1', label: 'Thi Thật Tổng Duyệt 120 Phút Đề T08 (Giữ tâm lý bình tĩnh)', action: "ETS.openPreExamModal('T08')" },
-        { id: 'd11_t2', label: 'Dọn sạch lần cuối Sổ Lỗi Sai & 60 cặp Paraphrase', action: "ETS.startSprintDrill('paraphrase_quiz')" },
-      ]
-    },
-    {
-      day: 12, date: '29/11', phase: 'Chặng 4 · Điểm Rơi Phong Độ Trước Ngày Thi (28–30/11)',
-      title: 'Đêm Trước Giờ G (29/11) & Sẵn Sàng Tỏa Sáng 30/11!',
-      tip: 'Không nhồi đề mới quá khuya! Chỉ nghe nhẹ 15 phút Part 1–2 làm ấm tai, xem lướt Sổ tay công thức, chuẩn bị CCCD/Hộ chiếu bản gốc và ngủ đủ 7–8 tiếng!',
-      tasks: [
-        { id: 'd12_t1', label: 'Nghe làm ấm tai 15 câu Part 2 nhẹ nhàng (Không áp lực)', action: "ETS.startSprintDrill('p2trap')" },
-        { id: 'd12_t2', label: 'Lướt nhanh Sổ tay Công thức tóm tắt & Cụm từ đã lưu ★', action: "ETS.navigate('notebook')" },
-      ]
+  // ===================== 5-TIER ADAPTIVE COUNTDOWN ROADMAP ENGINE =====================
+  // Dynamically builds a realistic, calendar-mapped TOEIC roadmap matched to EACH learner's
+  // countdown days (0–7, 8–15, 16–30, 31–60, >60 days), targetScore band, and weakest Part.
+  const SPRINT_BLUEPRINTS = {
+    t1_ultra: [
+      {
+        idPrefix: 'u1', phase: 'Chặng Siêu Tốc · Khóa Điểm Ăn Chắc Ngay Lập Tức',
+        title: 'Phản xạ Part 5 dưới 20s & Khóa chặt Bẫy Part 2',
+        tip: 'Giai đoạn sát giờ G chỉ đánh vào phần tăng điểm nhanh nhất: từ loại Part 5 nhìn 2 từ sát chỗ trống, Part 2 bắt từ để hỏi đầu câu & loại bẫy đồng âm.',
+        tasks: [
+          { id: 'u1_t1', label: 'Chạy 20 câu Part 5 Speed Blitz (Tập phản xạ < 20s/câu)', action: "ETS.startSprintDrill('blitz')" },
+          { id: 'u1_t2', label: 'Luyện 20 câu Bẫy Hỏi – Đáp Part 2 (Đáp án gián tiếp)', action: "ETS.startSprintDrill('p2trap')" },
+          { id: 'u1_t3', label: 'Ôn nhanh 255 Đồng Nghĩa IIG — Chế độ Ôn Nhanh / Trắc Nghiệm', action: "ETS.navigate('synonyms')" },
+        ]
+      },
+      {
+        idPrefix: 'u2', phase: 'Chặng Siêu Tốc · Khóa Điểm Ăn Chắc Ngay Lập Tức',
+        title: 'Quét sạch 60 Paraphrase Kinh Điển & Luyện Nghe Part 3–4',
+        tip: 'Đọc trước 3 câu hỏi khi băng đọc hướng dẫn; với câu có Bảng biểu (Graphic), nhìn trước cột thông tin KHÔNG bị đọc để khoanh ngay lập tức.',
+        tasks: [
+          { id: 'u2_t1', label: 'Trắc nghiệm 60 cặp Paraphrase trọng tâm Part 3–4–7', action: "ETS.startSprintDrill('paraphrase_quiz')" },
+          { id: 'u2_t2', label: 'Luyện Part 3 + Part 4 Đề T01 / T02 (Bật dẫn chứng sau mỗi câu)', action: "ETS.launchTestPractice('T01', { part: 3 })" },
+          { id: 'u2_t3', label: 'Phẫu thuật sạch câu sai trong Sổ Lỗi Sai', action: "ETS.startSprintDrill('mistakes')" },
+        ]
+      },
+      {
+        idPrefix: 'u3', phase: 'Chặng Siêu Tốc · Tốc Độ Đọc Part 6–7 & Đồng Nghĩa IIG',
+        title: 'Chiến thuật Scanning Part 6–7 & Bắt Từ Đồng Nghĩa Đề Thật',
+        tip: 'Không dịch từng chữ bài đọc Part 7! Đọc câu hỏi → bắt tên riêng/ngày giờ/số liệu → quét đúng dòng bằng chứng; giữ Part 5+6 dưới 20 phút.',
+        tasks: [
+          { id: 'u3_t1', label: 'Luyện Part 6 + Part 7 Đoạn Đơn Đề T03 (Định vị dẫn chứng màu)', action: "ETS.launchTestPractice('T03', { part: 7 })" },
+          { id: 'u3_t2', label: 'Ôn 51 câu "closest in meaning" ETS thật trong mục Đồng Nghĩa IIG', action: "ETS.navigate('synonyms')" },
+          { id: 'u3_t3', label: 'Chạy 20 câu Speed Blitz Part 5 giữ nhịp ngữ pháp', action: "ETS.startSprintDrill('blitz')" },
+        ]
+      },
+      {
+        idPrefix: 'u4', phase: 'Chặng Siêu Tốc · Tốc Độ Đọc Part 6–7 & Đồng Nghĩa IIG',
+        title: 'Giải mã Đoạn Kép & Đoạn Ba (Cross-Reference Q176–200)',
+        tip: 'Câu liên kết đa văn bản luôn có 1 điểm nối (mã đơn hàng, tên người gửi, ngày giao, bảng giá). Ghép đúng điểm nối giữa Văn bản 1 và 2 là ra đáp án!',
+        tasks: [
+          { id: 'u4_t1', label: 'Luyện Part 7 Đoạn Kép/Ba trên Đề ETS 2025 (Song ngữ + Dẫn chứng)', action: "ETS.setTestSeries && ETS.setTestSeries('2025'); ETS.navigate('test-hub');" },
+          { id: 'u4_t2', label: 'Rà soát nhanh Bộ 199 Câu Part 5 Trọng Tâm', action: "if(ETS.selectFormulaTopic){ETS.selectFormulaTopic(48);} if(ETS.setFormulaViewMode){ETS.setFormulaViewMode('drill');} ETS.navigate('formulas');" },
+          { id: 'u4_t3', label: 'Ôn toàn bộ Từ khó gắn dấu ★ & Từ đến hạn SRS', action: "ETS.openVocaSetupModal('fc1', { status: 'SRS_DUE', batchSize: 40 })" },
+        ]
+      },
+      {
+        idPrefix: 'u5', phase: 'Chặng Siêu Tốc · Phẫu Thuật Lỗi Sai & Củng Cố',
+        title: 'Vá Triệt Để Điểm Yếu Cá Nhân & Ôn Bẫy Kinh Điển',
+        tip: 'Chữa sâu 100% câu từng làm sai giúp kéo điểm nhanh gấp 3 lần việc làm thêm đề mới mà bỏ qua giải thích.',
+        tasks: [
+          { id: 'u5_t1', label: 'Chạy Phẫu Thuật Toàn Bộ Câu Sai hiện có', action: "ETS.startSprintDrill('mistakes')" },
+          { id: 'u5_t2', label: 'Làm 1 phiên Trắc nghiệm 255 Đồng Nghĩa IIG (Chấm phản xạ)', action: "ETS.navigate('synonyms')" },
+          { id: 'u5_t3', label: 'Ôn Sổ tay Công thức tóm tắt 49 chuyên đề', action: "ETS.navigate('formulas')" },
+        ]
+      },
+      {
+        idPrefix: 'u6', phase: 'Chặng Giờ G · Tổng Duyệt & Điểm Rơi Phong Độ',
+        title: 'Đề Tổng Duyệt 120 Phút Đúng Khung Giờ Thi Thật',
+        tip: 'Thi đúng khung giờ ca thi thật để não bộ vào nhịp tập trung đỉnh cao. Kẹt quá 30 giây ở Part 5 thì khoanh dứt khoát và Cắm cờ để bảo vệ 55 phút cho Part 7!',
+        tasks: [
+          { id: 'u6_t1', label: 'Thi Thật Tổng Duyệt 120 Phút Đề T08 (Hoặc đề ETS chưa làm)', action: "ETS.openPreExamModal('T08')" },
+          { id: 'u6_t2', label: 'Chữa sạch mọi câu sai của đề Tổng Duyệt ngay trong Result Inspector', action: "ETS.startSprintDrill('mistakes')" },
+        ]
+      },
+      {
+        idPrefix: 'u7', phase: 'Chặng Giờ G · Tổng Duyệt & Điểm Rơi Phong Độ',
+        title: 'Đêm Trước Giờ G — Làm Ấm Tai & Giữ Tâm Lý Đỉnh Cao!',
+        tip: 'Tuyệt đối không nhồi đề mới quá khuya! Nghe nhẹ 15 phút Part 1–2 làm ấm tai, lướt Sổ tay công thức + từ đánh dấu ★, chuẩn bị CCCD/Hộ chiếu bản gốc và ngủ đủ 7–8 tiếng!',
+        tasks: [
+          { id: 'u7_t1', label: 'Nghe làm ấm tai 15 câu Part 2 nhẹ nhàng (Không áp lực)', action: "ETS.startSprintDrill('p2trap')" },
+          { id: 'u7_t2', label: 'Lướt nhanh Sổ Lỗi Sai & 60 cặp Paraphrase lần cuối', action: "ETS.navigate('notebook')" },
+        ]
+      }
+    ],
+
+    // Tier 2 (8–15 ngày): Preserves exact legacy task IDs d1_t1..d12_t2 so existing user ticks stay 100% intact!
+    t2_sprint: [
+      {
+        phase: 'Chặng 1 · Khóa Điểm Nền & Phản Xạ (1/4 đầu)',
+        title: 'Chẩn đoán điểm yếu & Phản xạ Từ loại Part 5 (20s/câu)',
+        tip: 'Quy tắc Hackers 20 giây: Dạng Từ loại (N/V/Adj/Adv) nhìn ngay 2 từ sát chỗ trống, tuyệt đối không dịch cả câu!',
+        tasks: [
+          { id: 'd1_t1', label: 'Chạy 20 câu Part 5 Speed Blitz (Tập phản xạ < 20s)', action: "ETS.startSprintDrill('blitz')" },
+          { id: 'd1_t2', label: 'Ôn Công thức Chuyên đề Từ loại & Đại từ + Làm bài tập', action: "ETS.navigate('formulas'); if(ETS.selectFormulaTopic) ETS.selectFormulaTopic(0);" },
+          { id: 'd1_t3', label: 'Thuộc 20 cặp Paraphrase TOEIC cốt lõi đầu tiên', action: "ETS.startSprintDrill('paraphrase')" },
+        ]
+      },
+      {
+        phase: 'Chặng 1 · Khóa Điểm Nền & Phản Xạ (1/4 đầu)',
+        title: 'Diệt gọn Bẫy Hỏi – Đáp Part 2 (25 câu ăn điểm chắc)',
+        tip: 'Bắt chặt từ để hỏi đầu tiên (Who/When/Where/Why/How). Loại ngay đáp án lặp lại từ đồng âm (Similar Sound) và Yes/No cho câu Wh-!',
+        tasks: [
+          { id: 'd2_t1', label: 'Luyện 20 câu Phản xạ Bẫy Part 2 & Đáp án gián tiếp', action: "ETS.startSprintDrill('p2trap')" },
+          { id: 'd2_t2', label: 'Làm trọn Part 1 + Part 2 Đề T01 (Luyện bắt từ khóa)', action: "ETS.launchTestPractice('T01', { part: 2 })" },
+          { id: 'd2_t3', label: 'Học 40 từ vựng LC trọng tâm qua Flashcard SRS', action: "ETS.openVocaSetupModal('fc1', { section: 'LC', batchSize: 40 })" },
+        ]
+      },
+      {
+        phase: 'Chặng 1 · Khóa Điểm Nền & Phản Xạ (1/4 đầu)',
+        title: 'Chia Động Từ, Giới Từ & Liên Từ (Part 5 & Part 6)',
+        tip: 'Phân biệt nhanh Liên từ (+ S + V: although, because, provided that) và Giới từ (+ Cụm N/V-ing: despite, due to, prior to).',
+        tasks: [
+          { id: 'd3_t1', label: 'Chạy 20 câu Part 5 Speed Blitz (Động từ & Liên từ)', action: "ETS.startSprintDrill('blitz')" },
+          { id: 'd3_t2', label: 'Luyện trọn 30 câu Part 5 + 16 câu Part 6 Đề T02', action: "ETS.launchTestPractice('T02', { part: 5 })" },
+          { id: 'd3_t3', label: 'Ôn 30 từ vựng RC qua chế độ Điền khuyết ngữ cảnh (Cloze)', action: "ETS.openVocaSetupModal('cloze', { section: 'RC', batchSize: 30 })" },
+        ]
+      },
+      {
+        phase: 'Chặng 2 · Bứt Phá Điểm Số Cao Part 3, 4 & 7',
+        title: 'Kỹ thuật Đọc Trước Câu Hỏi (Previewing) Part 3 Hội Thoại',
+        tip: 'Nguyên tắc vàng 69 câu Part 3–4: Đọc trước 3 câu hỏi khi băng đọc hướng dẫn; audio dứt câu 34 là mắt phải nhảy sang đọc câu 35 ngay!',
+        tasks: [
+          { id: 'd4_t1', label: 'Luyện phản xạ Trắc nghiệm Paraphrase TOEIC (30 cặp)', action: "ETS.startSprintDrill('paraphrase_quiz')" },
+          { id: 'd4_t2', label: 'Làm 39 câu Part 3 Đề T02 (Tập đọc trước câu hỏi & đồ thị)', action: "ETS.launchTestPractice('T02', { part: 3 })" },
+          { id: 'd4_t3', label: 'Nghe chép / Điền từ Script những đoạn hội thoại bị sai', action: "ETS.navigate('notebook')" },
+        ]
+      },
+      {
+        phase: 'Chặng 2 · Bứt Phá Điểm Số Cao Part 3, 4 & 7',
+        title: 'Làm chủ Part 4 Bài Nói Ngắn & Biểu Bảng Kèm Theo',
+        tip: 'Câu hỏi Kèm Biểu Bảng (Graphic): Xem cột thông tin KHÔNG bị hỏi (ví dụ băng đọc tên món hàng → mắt nhìn cột Giá tiền chọn ngay)!',
+        tasks: [
+          { id: 'd5_t1', label: 'Làm trọn 30 câu Part 4 Đề T03 (Thông báo, Tin nhắn thoại)', action: "ETS.launchTestPractice('T03', { part: 4 })" },
+          { id: 'd5_t2', label: 'Chạy 20 câu Part 5 Speed Blitz giữ nhịp ngữ pháp', action: "ETS.startSprintDrill('blitz')" },
+          { id: 'd5_t3', label: 'Học 50 từ vựng mới bằng Flashcard + Audio chuẩn ETS', action: "ETS.openVocaSetupModal('fc1', { status: 'UNSEEN', batchSize: 50 })" },
+        ]
+      },
+      {
+        phase: 'Chặng 2 · Bứt Phá Điểm Số Cao Part 3, 4 & 7',
+        title: 'Chiến thuật Scanning Đoạn Đơn Part 7 & Đồng Nghĩa IIG',
+        tip: 'Đọc câu hỏi trước → Bắt từ khóa (Tên riêng, Ngày giờ, Con số) → Quét tìm đúng dòng chứa bằng chứng, không đọc lan man từ đầu!',
+        tasks: [
+          { id: 'd6_t1', label: 'Luyện Part 7 Đề T03 (Bật kiểm tra bằng chứng màu vàng)', action: "ETS.launchTestPractice('T03', { part: 7 })" },
+          { id: 'd6_t2', label: 'Học 255 Đồng Nghĩa & Paraphrase chuẩn IIG (Chế độ Quiz & Match)', action: "ETS.navigate('synonyms')" },
+          { id: 'd6_t3', label: 'Luyện Trắc nghiệm Paraphrase TOEIC (Tăng tốc đọc hiểu)', action: "ETS.startSprintDrill('paraphrase_quiz')" },
+        ]
+      },
+      {
+        phase: 'Chặng 2 · Bứt Phá Điểm Số Cao Part 3, 4 & 7',
+        title: 'Giải mã Đoạn Kép & Đoạn Ba Part 7 (Cross-Reference Q176–200)',
+        tip: 'Câu liên kết 2–3 văn bản luôn nối qua 1 cầu chung (Mã đơn hàng, Tên người gửi, Ngày giao, Mức giảm giá). Tìm điểm nối là ra đáp án!',
+        tasks: [
+          { id: 'd7_t1', label: 'Thi Thật Full 120 Phút Đề T04 (Canh chuẩn Part 5+6 ≤ 20 phút)', action: "ETS.openPreExamModal('T04')" },
+          { id: 'd7_t2', label: 'Phẫu thuật toàn bộ câu sai vừa thi xong trong Sổ Lỗi Sai', action: "ETS.startSprintDrill('mistakes')" },
+        ]
+      },
+      {
+        phase: 'Chặng 3 · Thi Thử Áp Lực Thật & Vá Lỗ Hổng',
+        title: 'Luyện Đề Thực Chiến & Vá Chuyên Sâu Part Yếu Nhất',
+        tip: 'Một đề được chữa kỹ 100% lỗi sai giúp tăng điểm gấp 3 lần việc làm 3 đề liên tiếp mà không xem lại giải thích!',
+        tasks: [
+          { id: 'd8_t1', label: 'Chạy Phẫu thuật Câu Sai & Chạy 20 câu Speed Blitz', action: "ETS.startSprintDrill('mistakes')" },
+          { id: 'd8_t2', label: 'Thử sức Đề Bộ ETS 2025 / Vol.4 hoặc Đề T05 ETS 2026', action: "ETS.navigate('test-hub')" },
+          { id: 'd8_t3', label: 'Ôn toàn bộ Từ & Cụm từ Đến Hạn SRS hôm nay', action: "ETS.openVocaSetupModal('fc1', { status: 'SRS_DUE', batchSize: 50 })" },
+        ]
+      },
+      {
+        phase: 'Chặng 3 · Thi Thử Áp Lực Thật & Vá Lỗ Hổng',
+        title: 'Mô phỏng Phòng Thi Thật 120 Phút (Rèn sức bền 200 câu)',
+        tip: 'Nếu kẹt quá 30 giây ở 1 câu Part 5, khoanh dứt khoát và Cắm cờ đi tiếp để bảo vệ trọn 55 phút vàng cho Part 7!',
+        tasks: [
+          { id: 'd9_t1', label: 'Thi Thật 120 Phút Đề T06 (Không dừng giữa chừng)', action: "ETS.openPreExamModal('T06')" },
+          { id: 'd9_t2', label: 'Luyện 20 câu Phản xạ Bẫy Part 2 giữ tai nghe nhạy', action: "ETS.startSprintDrill('p2trap')" },
+        ]
+      },
+      {
+        phase: 'Chặng 3 · Thi Thử Áp Lực Thật & Vá Lỗ Hổng',
+        title: 'Tổng rà soát Bộ 199 Câu Part 5 Kinh Điển & Sổ Từ Khó',
+        tip: 'Quét sạch các bẫy kinh điển: Đại từ phản thân, Phân từ rút gọn (V-ing / V-ed), Đảo ngữ câu điều kiện (Should / Were / Had).',
+        tasks: [
+          { id: 'd10_t1', label: 'Luyện Bộ 199 Câu Part 5 Trọng Tâm (Mục Bài tập thực chiến)', action: "if(ETS.selectFormulaTopic){ETS.selectFormulaTopic(48);} if(ETS.setFormulaViewMode){ETS.setFormulaViewMode('drill');} ETS.navigate('formulas');" },
+          { id: 'd10_t2', label: 'Ôn toàn bộ Từ khó đã gắn dấu ★ & Cụm từ Của Tôi', action: "ETS.openVocaSetupModal('quiz', { status: 'BOOKMARKED', batchSize: 50 })" },
+        ]
+      },
+      {
+        phase: 'Chặng 4 · Điểm Rơi Phong Độ Trước Ngày Thi',
+        title: 'Đề Tổng Duyệt Cuối Cùng & Cân Chỉnh Nhịp Sinh Học',
+        tip: 'Làm đề vào đúng khung giờ ca thi thật của bạn để não bộ quen trạng thái tập trung cao nhất!',
+        tasks: [
+          { id: 'd11_t1', label: 'Thi Thật Tổng Duyệt 120 Phút Đề T08 (Giữ tâm lý bình tĩnh)', action: "ETS.openPreExamModal('T08')" },
+          { id: 'd11_t2', label: 'Dọn sạch lần cuối Sổ Lỗi Sai & 255 Đồng Nghĩa IIG', action: "ETS.navigate('synonyms')" },
+        ]
+      },
+      {
+        phase: 'Chặng 4 · Điểm Rơi Phong Độ Trước Ngày Thi',
+        title: 'Đêm Trước Giờ G — Giữ Tâm Lý Vững & Sẵn Sàng Tỏa Sáng!',
+        tip: 'Không nhồi đề mới quá khuya! Chỉ nghe nhẹ 15 phút Part 1–2 làm ấm tai, xem lướt Sổ tay công thức, chuẩn bị CCCD/Hộ chiếu bản gốc và ngủ đủ 7–8 tiếng!',
+        tasks: [
+          { id: 'd12_t1', label: 'Nghe làm ấm tai 15 câu Part 2 nhẹ nhàng (Không áp lực)', action: "ETS.startSprintDrill('p2trap')" },
+          { id: 'd12_t2', label: 'Lướt nhanh Sổ tay Công thức tóm tắt & Cụm từ đã lưu ★', action: "ETS.navigate('notebook')" },
+        ]
+      }
+    ],
+
+    // Tier 3 (16–30 ngày): 4 Phases · 8 Multi-day Milestones
+    t3_month: [
+      {
+        phase: 'Chặng 1 · Xây Chắc Nền Ngữ Pháp & Từ Vựng Cốt Lõi',
+        title: 'Chẩn đoán năng lực & Khóa nhóm Công thức Từ loại – Đại từ – Động từ',
+        tip: 'Dành 3–4 ngày đầu xây nền chắc giúp tăng tốc gấp đôi khi sang giai đoạn giải đề: nắm quy tắc vị trí từ loại và chia thì/bị động.',
+        tasks: [
+          { id: 'm1_t1', label: 'Ôn 15 chuyên đề đầu (Từ loại, Đại từ, Thì & Bị động) + làm bài tập', action: "ETS.navigate('formulas')" },
+          { id: 'm1_t2', label: 'Học 150 từ vựng VOCA đầu tiên (Flashcard + Nghe Oxford)', action: "ETS.openVocaSetupModal('fc1', { status: 'UNSEEN', batchSize: 50 })" },
+          { id: 'm1_t3', label: 'Làm chẩn đoán Part 1 + Part 5 Đề T01 để đo điểm gốc', action: "ETS.launchTestPractice('T01', { part: 5 })" },
+        ]
+      },
+      {
+        phase: 'Chặng 1 · Xây Chắc Nền Ngữ Pháp & Từ Vựng Cốt Lõi',
+        title: 'Diệt gọn Bẫy Part 2 & Khởi động Kho 255 Đồng Nghĩa IIG',
+        tip: 'Part 2 chiếm 25 câu dễ ăn điểm nhất phần Nghe; kết hợp học Đồng Nghĩa IIG ngay sớm để não bộ kịp lặp lại SRS 3–4 vòng trước ngày thi.',
+        tasks: [
+          { id: 'm2_t1', label: 'Luyện 2 lượt Bẫy Part 2 & làm trọn Part 2 Đề T01–T02', action: "ETS.startSprintDrill('p2trap')" },
+          { id: 'm2_t2', label: 'Học 80 mục đầu trong Kho 255 Đồng Nghĩa IIG (Flashcard + Matrix)', action: "ETS.navigate('synonyms')" },
+          { id: 'm2_t3', label: 'Ôn nhóm Giới từ vs Liên từ & Mệnh đề quan hệ trong 49 Công thức', action: "ETS.navigate('formulas')" },
+        ]
+      },
+      {
+        phase: 'Chặng 2 · Tăng Tốc Nghe Part 3–4 & Đọc Part 6–7 Đơn',
+        title: 'Làm chủ Part 3–4 (Previewing, Bảng biểu & Nghe Điền Từ Cloze)',
+        tip: 'Bật chế độ "Nghe Điền Từ (Cloze)" trên các đoạn hội thoại Part 3–4 bị sai để sửa tận gốc lỗi nối âm & nuốt âm giọng Anh–Úc.',
+        tasks: [
+          { id: 'm3_t1', label: 'Luyện sâu Part 3 & Part 4 Đề T02–T03 (Chú ý 5 câu Bảng biểu/đề)', action: "ETS.launchTestPractice('T02', { part: 3 })" },
+          { id: 'm3_t2', label: 'Thuộc trọn 60 cặp Paraphrase LC & RC kinh điển', action: "ETS.startSprintDrill('paraphrase')" },
+          { id: 'm3_t3', label: 'Học tiếp 200 từ vựng LC/RC + ôn toàn bộ từ đến hạn SRS', action: "ETS.openVocaSetupModal('fc1', { status: 'SRS_DUE', batchSize: 50 })" },
+        ]
+      },
+      {
+        phase: 'Chặng 2 · Tăng Tốc Nghe Part 3–4 & Đọc Part 6–7 Đơn',
+        title: 'Làm chủ Part 6 Điền câu & Scanning Đoạn Đơn Part 7 (Q147–175)',
+        tip: 'Với câu điền câu Part 6, luôn đọc trọn 1 câu liền trước và 1 câu liền sau chỗ trống để bắt từ nối (However, Therefore, This...).',
+        tasks: [
+          { id: 'm4_t1', label: 'Luyện trọn Part 6 + Part 7 Đề T03–T04 (Bật Dẫn chứng đa màu)', action: "ETS.launchTestPractice('T03', { part: 6 })" },
+          { id: 'm4_t2', label: 'Hoàn tất 180/255 mục Đồng Nghĩa IIG + Trắc nghiệm phản xạ', action: "ETS.navigate('synonyms')" },
+          { id: 'm4_t3', label: 'Chạy 2 lượt Part 5 Speed Blitz ép tốc độ < 20s/câu', action: "ETS.startSprintDrill('blitz')" },
+        ]
+      },
+      {
+        phase: 'Chặng 3 · Giải Mã Đoạn Kép/Ba & Thi Thử 120 Phút',
+        title: 'Chinh phục Đoạn Kép/Ba Q176–200 & Full Test #1 (ETS 2026)',
+        tip: 'Bắt đầu tập thi liền mạch 120 phút để xây sức bền tập trung ở 30 câu cuối Part 7 — nơi đa số thí sinh mất điểm vì mệt.',
+        tasks: [
+          { id: 'm5_t1', label: 'Thi Thật Full 120 Phút Đề T05 (Hoặc in giấy + Chấm phiếu OMR)', action: "ETS.openPreExamModal('T05')" },
+          { id: 'm5_t2', label: 'Phẫu thuật 100% câu sai của Đề T05 trong Sổ Lỗi Sai', action: "ETS.startSprintDrill('mistakes')" },
+          { id: 'm5_t3', label: 'Ôn sạch Bộ 199 Câu Part 5 Kinh Điển (Chế độ Bài tập)', action: "if(ETS.selectFormulaTopic){ETS.selectFormulaTopic(48);} if(ETS.setFormulaViewMode){ETS.setFormulaViewMode('drill');} ETS.navigate('formulas');" },
+        ]
+      },
+      {
+        phase: 'Chặng 3 · Giải Mã Đoạn Kép/Ba & Thi Thử 120 Phút',
+        title: 'Cọ xát Đề Bộ ETS 2025 (Vol.4) & Đề Full Test #2–#3',
+        tip: 'Trộn thêm đề ETS 2025 (Vol.4) giúp quen văn phong ra đề thực tế của IIG và mở rộng kho câu đồng nghĩa Part 7.',
+        tasks: [
+          { id: 'm6_t1', label: 'Thi Thật Full 120 Phút Đề T06 (ETS 2026) & 1 Đề ETS 2025', action: "ETS.setTestSeries && ETS.setTestSeries('2025'); ETS.navigate('test-hub');" },
+          { id: 'm6_t2', label: 'Hoàn thành 255/255 Đồng Nghĩa IIG (Thi Ghép Cặp Speed Match)', action: "ETS.navigate('synonyms')" },
+          { id: 'm6_t3', label: 'Học phủ tiếp 250 từ VOCA + ôn từ đến hạn SRS', action: "ETS.openVocaSetupModal('cloze', { section: 'ALL', batchSize: 40 })" },
+        ]
+      },
+      {
+        phase: 'Chặng 4 · Tổng Duyệt & Điểm Rơi Phong Độ',
+        title: 'Đề Tổng Duyệt Phòng Thi (T08 & T09) + Quét Sạch Lỗ Hổng',
+        tip: 'Chỉ dùng đề hoàn toàn mới để đo điểm dự báo sát nhất; rà lại từng Part xem Part nào dưới mục tiêu thì vá ngay.',
+        tasks: [
+          { id: 'm7_t1', label: 'Thi Thật Tổng Duyệt 120 Phút Đề T08 đúng khung giờ thi', action: "ETS.openPreExamModal('T08')" },
+          { id: 'm7_t2', label: 'Dọn sạch 100% Sổ Lỗi Sai & Từ khó gắn dấu ★', action: "ETS.startSprintDrill('mistakes')" },
+        ]
+      },
+      {
+        phase: 'Chặng 4 · Tổng Duyệt & Điểm Rơi Phong Độ',
+        title: '2 Ngày Cuối Nhẹ Nhàng — Làm Ấm Tai & Chuẩn Bị Ngày Thi',
+        tip: 'Giảm cường độ 50%, không thức khuya học từ mới. Xem nhanh bảng 255 Đồng Nghĩa IIG, Sổ công thức và giữ đầu óc tỉnh táo nhất!',
+        tasks: [
+          { id: 'm8_t1', label: 'Nghe làm ấm tai 15 câu Bẫy Part 2 + 1 lượt Paraphrase Quiz', action: "ETS.startSprintDrill('p2trap')" },
+          { id: 'm8_t2', label: 'Lướt nhanh Sổ Lỗi Sai & Từ vựng đánh dấu ★ lần cuối', action: "ETS.navigate('notebook')" },
+        ]
+      }
+    ],
+
+    // Tier 4 (31–60 ngày): 4 Stages · 8 Weekly Blocks
+    t4_twomonth: [
+      {
+        phase: 'Giai Đoạn 1 · Khóa Chặt Nền Ngữ Pháp & Từ Vựng (1/4 đầu)',
+        title: 'Tuần 1 — Phủ 25 Chuyên đề Ngữ pháp Nền & 300 từ VOCA đầu tiên',
+        tip: 'Có hơn 1 tháng là lợi thế vàng để xây gốc ngữ pháp chắc chắn — học kỹ quy tắc + làm bài tập ngay sau mỗi chuyên đề.',
+        tasks: [
+          { id: 'w1_t1', label: 'Học 25 chuyên đề đầu (Từ loại, Thì, Bị động, Đại từ) trong Công Thức', action: "ETS.navigate('formulas')" },
+          { id: 'w1_t2', label: 'Học 300 từ VOCA (Test 1–2) bằng Flashcard + Audio chuẩn', action: "ETS.openVocaSetupModal('fc1', { status: 'UNSEEN', batchSize: 50 })" },
+          { id: 'w1_t3', label: 'Luyện nền Part 1 & Part 5 Đề T01 (Đọc kỹ giải thích 4 đáp án)', action: "ETS.launchTestPractice('T01', { part: 5 })" },
+        ]
+      },
+      {
+        phase: 'Giai Đoạn 1 · Khóa Chặt Nền Ngữ Pháp & Từ Vựng (1/4 đầu)',
+        title: 'Tuần 2 — Hoàn tất 49 Chuyên đề Công thức & Bắt đầu 255 Đồng Nghĩa IIG',
+        tip: 'Nắm trọn Liên từ, Giới từ, Phân từ rút gọn, Đảo ngữ giúp xử lý Part 5–6 chính xác trên 85% ngay từ tháng đầu.',
+        tasks: [
+          { id: 'w2_t1', label: 'Hoàn thành nốt chuyên đề 26–49 trong mục Công Thức & Bài Tập', action: "ETS.navigate('formulas')" },
+          { id: 'w2_t2', label: 'Học 300 từ VOCA tiếp theo (Test 3–4) + Ôn SRS hàng ngày', action: "ETS.openVocaSetupModal('fc1', { status: 'SRS_DUE', batchSize: 50 })" },
+          { id: 'w2_t3', label: 'Học 100 mục đầu Kho 255 Đồng Nghĩa IIG (Matrix + Flashcard)', action: "ETS.navigate('synonyms')" },
+        ]
+      },
+      {
+        phase: 'Giai Đoạn 2 · Chinh Phục Nghe Sâu Listening (Part 1–4)',
+        title: 'Tuần 3 — Diệt sạch Bẫy Part 1–2 & Luyện Nghe Chép Cloze',
+        tip: 'Luyện Part 2 theo nhóm câu hỏi (Wh-, Yes/No, Đuôi, Lựa chọn, Câu trần thuật) giúp phản xạ tự động mà không cần dịch.',
+        tasks: [
+          { id: 'w3_t1', label: 'Làm trọn Part 1 + Part 2 các Đề T01–T04 (Phân tích mọi bẫy)', action: "ETS.launchTestPractice('T02', { part: 2 })" },
+          { id: 'w3_t2', label: 'Chạy 3 phiên Diệt Bẫy Part 2 tốc độ cao', action: "ETS.startSprintDrill('p2trap')" },
+          { id: 'w3_t3', label: 'Học thêm 250 từ VOCA LC + ôn từ SRS đến hạn', action: "ETS.openVocaSetupModal('fc1', { section: 'LC', batchSize: 50 })" },
+        ]
+      },
+      {
+        phase: 'Giai Đoạn 2 · Chinh Phục Nghe Sâu Listening (Part 1–4)',
+        title: 'Tuần 4 — Làm chủ Part 3–4 Hội Thoại, Bài Nói & Bảng Biểu',
+        tip: 'Rèn kỹ năng đọc lướt 3 câu hỏi trước khi audio phát; luyện chế độ Cloze Điền từ ở mọi đoạn nghe bị mất dấu.',
+        tasks: [
+          { id: 'w4_t1', label: 'Luyện sâu Part 3 & Part 4 Đề T03–T05 (Bật Cloze khi chữa bài)', action: "ETS.launchTestPractice('T03', { part: 3 })" },
+          { id: 'w4_t2', label: 'Thuộc 60 Paraphrase kinh điển + 180/255 Đồng Nghĩa IIG', action: "ETS.startSprintDrill('paraphrase_quiz')" },
+          { id: 'w4_t3', label: 'Thi thử mốc giữa kỳ Full 120 Phút Đề T04 để kiểm tra tiến độ', action: "ETS.openPreExamModal('T04')" },
+        ]
+      },
+      {
+        phase: 'Giai Đoạn 3 · Bứt Phá Tốc Độ Reading (Part 5–7)',
+        title: 'Tuần 5 — Ép tốc độ Part 5–6 & Phủ Bộ 199 Câu Part 5 Trọng Tâm',
+        tip: 'Đặt mục tiêu làm xong 46 câu Part 5 + Part 6 trong 18–20 phút để dư giả thời gian xử lý Part 7 bình tĩnh.',
+        tasks: [
+          { id: 'w5_t1', label: 'Hoàn tất Bộ 199 Câu Part 5 Trọng Tâm + Chạy Speed Blitz 20s', action: "if(ETS.selectFormulaTopic){ETS.selectFormulaTopic(48);} if(ETS.setFormulaViewMode){ETS.setFormulaViewMode('drill');} ETS.navigate('formulas');" },
+          { id: 'w5_t2', label: 'Luyện trọn Part 6 các Đề T04–T07 (Kỹ thuật nối mạch văn)', action: "ETS.launchTestPractice('T04', { part: 6 })" },
+          { id: 'w5_t3', label: 'Hoàn tất 255/255 Đồng Nghĩa IIG + học tiếp 300 từ VOCA RC', action: "ETS.navigate('synonyms')" },
+        ]
+      },
+      {
+        phase: 'Giai Đoạn 3 · Bứt Phá Tốc Độ Reading (Part 5–7)',
+        title: 'Tuần 6 — Làm chủ Part 7 Đơn/Kép/Ba (ETS 2026 + ETS 2025)',
+        tip: 'Mỗi bài đọc sau khi làm xong hãy bật "Hiện tất cả dẫn chứng" để thấy cách ETS đặt đáp án paraphrase theo đúng thứ tự đoạn văn.',
+        tasks: [
+          { id: 'w6_t1', label: 'Luyện chuyên sâu Part 7 Đề T05–T07 (Tập trung Q176–200)', action: "ETS.launchTestPractice('T05', { part: 7 })" },
+          { id: 'w6_t2', label: 'Luyện thêm Part 7 Song ngữ trên Bộ Đề ETS 2025 (Vol.4)', action: "ETS.setTestSeries && ETS.setTestSeries('2025'); ETS.navigate('test-hub');" },
+          { id: 'w6_t3', label: 'Phẫu thuật toàn bộ câu sai tích lũy trong Sổ Lỗi Sai', action: "ETS.startSprintDrill('mistakes')" },
+        ]
+      },
+      {
+        phase: 'Giai Đoạn 4 · Tổng Công Kích Full Test & Điểm Rơi Phong Độ',
+        title: 'Tuần 7 — Thi Thật 3–4 Đề Full 120 Phút (CBT & Chấm Phiếu OMR)',
+        tip: 'Kết hợp thi trên máy CBT và in phiếu tô A4 chấm OMR để quen thao tác thực tế đúng hình thức thi IIG bạn đăng ký.',
+        tasks: [
+          { id: 'w7_t1', label: 'Thi Thật Full 120 Phút Đề T06, T07 & Đề ETS 2025 (Chữa 100%)', action: "ETS.openPreExamModal('T06')" },
+          { id: 'w7_t2', label: 'Thử 1 bài Thi Giấy + Chấm Phiếu OMR chuẩn phòng thi', action: "ETS.navigate('omr-scan')" },
+          { id: 'w7_t3', label: 'Ôn sạch Từ khó đánh dấu ★ & Từ đến hạn SRS', action: "ETS.openVocaSetupModal('quiz', { status: 'BOOKMARKED', batchSize: 50 })" },
+        ]
+      },
+      {
+        phase: 'Giai Đoạn 4 · Tổng Công Kích Full Test & Điểm Rơi Phong Độ',
+        title: 'Tuần 8 — Đề Tổng Duyệt T08–T10 & Nghỉ Dưỡng Nhẹ Trước Giờ G',
+        tip: '2 ngày sát thi giảm tải xuống 40%, chỉ nghe nhẹ Part 1–2, xem Sổ Lỗi Sai & 255 Đồng Nghĩa IIG để bước vào phòng thi sung sức nhất!',
+        tasks: [
+          { id: 'w8_t1', label: 'Thi Thật Tổng Duyệt Đề T08 / T09 đúng khung giờ thi thật', action: "ETS.openPreExamModal('T08')" },
+          { id: 'w8_t2', label: 'Dọn sạch Sổ Lỗi Sai & ôn nhanh Đồng Nghĩa IIG lần cuối', action: "ETS.navigate('notebook')" },
+        ]
+      }
+    ],
+
+    // Tier 5 (> 60 ngày): 5 Strategic Phases proportional (20% / 25% / 25% / 20% / 10%)
+    t5_long: [
+      {
+        weight: 0.20,
+        phase: 'Giai Đoạn 1 (20% đầu) · Xây Nền Vững Chắc Ngữ Pháp & 1.600 VOCA',
+        title: 'Xây móng chuẩn chỉnh: 49 Chuyên đề Ngữ pháp + 800 Từ VOCA SRS',
+        tip: 'Với quỹ thời gian trên 2 tháng, đừng vội lao vào bấm giờ ngay! Xây chắc gốc ngữ pháp & 1.600 từ vựng chuẩn Oxford giúp điểm bứt phá bền vững lên 800–900+.',
+        tasks: [
+          { id: 'l1_t1', label: 'Học trọn vẹn 49 Chuyên đề Công Thức & làm hết bài tập ứng dụng', action: "ETS.navigate('formulas')" },
+          { id: 'l1_t2', label: 'Học đều đặn 800 từ VOCA đầu tiên (Test 1–5) kèm SRS hàng ngày', action: "ETS.openVocaSetupModal('fc1', { status: 'UNSEEN', batchSize: 50 })" },
+          { id: 'l1_t3', label: 'Làm chẩn đoán đầu vào Đề T01 để xác định xuất phát điểm từng Part', action: "ETS.openPreExamModal('T01')" },
+        ]
+      },
+      {
+        weight: 0.25,
+        phase: 'Giai Đoạn 2 (25% tiếp) · Làm Chủ Toàn Diện Listening (Part 1–4)',
+        title: 'Nghe sâu Part 1–4 ETS 2026 & 2025 + Nghe Điền Từ (Cloze Script)',
+        tip: 'Bật chế độ "Nghe Điền Từ" và Shadowing (nhại giọng người bản xứ US/UK/AU) giúp tai quen hoàn toàn tốc độ phòng thi IIG.',
+        tasks: [
+          { id: 'l2_t1', label: 'Luyện sạch Part 1–2–3–4 các Đề T01–T05 (Bật Cloze cho đoạn khó)', action: "ETS.launchTestPractice('T02', { part: 3 })" },
+          { id: 'l2_t2', label: 'Hoàn tất 100% kho 1.600 từ VOCA SRS & ôn cụm từ bằng Cloze', action: "ETS.openVocaSetupModal('cloze', { section: 'LC', batchSize: 40 })" },
+          { id: 'l2_t3', label: 'Chinh phục toàn bộ 60 Paraphrase & Bẫy Part 2 đạt > 90%', action: "ETS.startSprintDrill('p2trap')" },
+        ]
+      },
+      {
+        weight: 0.25,
+        phase: 'Giai Đoạn 3 (25% tiếp) · Bứt Phá Tốc Độ Đọc Reading (Part 5–7)',
+        title: 'Chinh phục 255 Đồng Nghĩa IIG, Bộ 199 Câu P5 & Part 7 Đơn/Kép/Ba',
+        tip: 'Mục tiêu Reading là đọc hiểu theo cụm ý (chunking), không dịch ngược; thuộc trọn 255 Đồng Nghĩa IIG giúp bắt đáp án Part 7 nhanh gấp đôi.',
+        tasks: [
+          { id: 'l3_t1', label: 'Làm chủ 255/255 Đồng Nghĩa & Paraphrase chuẩn IIG (5 chế độ)', action: "ETS.navigate('synonyms')" },
+          { id: 'l3_t2', label: 'Hoàn thành Bộ 199 Câu Part 5 Trọng Tâm & ép Speed Blitz < 18s/câu', action: "if(ETS.selectFormulaTopic){ETS.selectFormulaTopic(48);} if(ETS.setFormulaViewMode){ETS.setFormulaViewMode('drill');} ETS.navigate('formulas');" },
+          { id: 'l3_t3', label: 'Luyện sâu Part 6 & Part 7 (Đoạn đơn, kép, ba) Đề T02–T06', action: "ETS.launchTestPractice('T03', { part: 7 })" },
+        ]
+      },
+      {
+        weight: 0.20,
+        phase: 'Giai Đoạn 4 (20% tiếp) · Thực Chiến Toàn Bộ 20 Đề ETS 2026 & 2025',
+        title: 'Giải Full Test 120 Phút (CBT & OMR) — Chữa Sâu 100% Lỗi Sai',
+        tip: 'Duy trì nhịp 2–3 đề Full Test/tuần (luân phiên ETS 2026 và ETS 2025), dành thời gian chữa bài ít nhất bằng thời gian làm bài!',
+        tasks: [
+          { id: 'l4_t1', label: 'Thực chiến Full 120 Phút các Đề T05–T09 (ETS 2026) & ETS 2025', action: "ETS.navigate('test-hub')" },
+          { id: 'l4_t2', label: 'Luyện Thi Giấy A4 + Chấm Phiếu OMR rèn kỹ năng tô đáp án chuẩn', action: "ETS.navigate('omr-scan')" },
+          { id: 'l4_t3', label: 'Định kỳ Phẫu thuật sạch 100% câu sai trong Sổ Lỗi Sai', action: "ETS.startSprintDrill('mistakes')" },
+        ]
+      },
+      {
+        weight: 0.10,
+        phase: 'Giai Đoạn 5 (10% cuối) · Điểm Rơi Phong Độ Trước Ngày Thi',
+        title: 'Tổng Duyệt Cuối Cùng, Rà Sổ Từ Khó ★ & Vào Phòng Thi Đỉnh Cao',
+        tip: 'Tuần cuối chỉ tổng duyệt 1–2 đề mới đúng giờ thi thật (T10), dọn sạch Sổ Lỗi Sai, ôn nhanh 255 Đồng Nghĩa IIG và giữ tinh thần thoải mái nhất!',
+        tasks: [
+          { id: 'l5_t1', label: 'Thi Thật Tổng Duyệt Cuối Cùng Đề T10 đúng khung giờ thi thật', action: "ETS.openPreExamModal('T10')" },
+          { id: 'l5_t2', label: 'Rà soát lần cuối Sổ Lỗi Sai, 255 Đồng Nghĩa IIG & Từ gắn dấu ★', action: "ETS.navigate('notebook')" },
+          { id: 'l5_t3', label: 'Đêm trước giờ G: Nghe nhẹ 15 câu Part 2 làm ấm tai & ngủ sớm', action: "ETS.startSprintDrill('p2trap')" },
+        ]
+      }
+    ]
+  };
+
+  let sprintPreviewTierId = null;
+
+  function setSprintPreviewTier(tierId, silent) {
+    sprintPreviewTierId = tierId || null;
+    if (!silent && state.route === 'sprint') renderSprintHub();
+  }
+
+  function getScoreBandStrategy(targetScore, daysLeft) {
+    const sc = Number(targetScore) || 750;
+    if (sc < 600) {
+      return {
+        bandLabel: 'Ngưỡng Nền Vững (< 600đ)',
+        advice: `Với mục tiêu <strong>${sc}+ điểm</strong> trong <strong>${daysLeft} ngày</strong>: ưu tiên khóa chắc 100% câu dễ & trung bình — <strong>Part 1 (≥5/6)</strong>, <strong>Part 2 (≥18/25)</strong>, <strong>Part 5–6 ngữ pháp cơ bản</strong> và <strong>Part 7 đoạn đơn (Q147–175)</strong>; không mất quá nhiều thời gian cho đoạn ba quá dài.`
+      };
     }
-  ];
+    if (sc < 800) {
+      return {
+        bandLabel: 'Ngưỡng Bứt Phá (600 – 795đ)',
+        advice: `Với mục tiêu <strong>${sc}+ điểm</strong> trong <strong>${daysLeft} ngày</strong>: cân bằng <strong>LC (380–420đ)</strong> và <strong>RC (320–380đ)</strong>; giải gọn Part 5+6 trong <strong>≤ 22 phút</strong>, tập trung nhận diện <strong>Paraphrase Part 3–4–7</strong> & <strong>255 Đồng Nghĩa IIG</strong> để ăn chắc đoạn đơn và đoạn kép.`
+      };
+    }
+    return {
+      bandLabel: 'Ngưỡng Đỉnh Cao (800 – 990đ)',
+      advice: `Với mục tiêu <strong>${sc}+ điểm</strong> trong <strong>${daysLeft} ngày</strong>: ép tốc độ Part 5 <strong>≤ 18 giây/câu</strong> (xong Part 5+6 trong <strong>≤ 18 phút</strong>), dành trọn <strong>55+ phút</strong> xử lý câu suy luận & liên kết đa văn bản <strong>Q176–200</strong>, kết hợp Cloze Script Part 3–4 và Full Test 120p đạt ≥ 88%.`
+    };
+  }
+
+  function buildAdaptiveSprintPlan(tierId, cdInfo, targetScore, diag) {
+    const tierMeta = (ETS.SPRINT_TIER_DEFS || []).find((t) => t.id === tierId) || cdInfo.tier;
+    const isMatchedLive = (tierId === cdInfo.tier.id) && !cdInfo.isPast && cdInfo.daysLeft >= 1;
+    const spanDays = isMatchedLive ? Math.max(1, cdInfo.daysLeft) : tierMeta.defaultSpan;
+    const startBase = cdInfo.todayIso;
+    const addIso = ETS.addDaysIso;
+    const fmtDm = ETS.formatDayMonth;
+
+    let rawSteps = [];
+    if (tierId === 't1_ultra') {
+      const pool = SPRINT_BLUEPRINTS.t1_ultra;
+      const n = Math.max(1, Math.min(7, spanDays));
+      if (n === 1) {
+        rawSteps = [pool[6]];
+      } else if (n === 2) {
+        rawSteps = [pool[5], pool[6]];
+      } else {
+        rawSteps = [...pool.slice(0, n - 2), pool[5], pool[6]];
+      }
+    } else {
+      rawSteps = SPRINT_BLUEPRINTS[tierId] || SPRINT_BLUEPRINTS.t2_sprint;
+    }
+
+    const totalSteps = rawSteps.length;
+    const builtSteps = [];
+    let cursorDay = 0;
+
+    for (let i = 0; i < totalSteps; i++) {
+      const src = rawSteps[i];
+      let startOffset = 0;
+      let endOffset = 0;
+      if (tierId === 't1_ultra') {
+        startOffset = i;
+        endOffset = i;
+      } else if (tierId === 't5_long') {
+        const remainingSteps = totalSteps - i;
+        const alloc = (i === totalSteps - 1)
+          ? Math.max(1, spanDays - cursorDay)
+          : Math.max(1, Math.min(spanDays - cursorDay - (remainingSteps - 1), Math.round(spanDays * (src.weight || (1 / totalSteps)))));
+        startOffset = cursorDay;
+        endOffset = Math.min(spanDays - 1, cursorDay + alloc - 1);
+        cursorDay = endOffset + 1;
+      } else {
+        startOffset = Math.floor((i * spanDays) / totalSteps);
+        endOffset = Math.max(startOffset, Math.floor(((i + 1) * spanDays) / totalSteps) - 1);
+        if (i === totalSteps - 1) endOffset = Math.max(startOffset, spanDays - 1);
+      }
+
+      const startIso = addIso(startBase, startOffset);
+      const endIso = addIso(startBase, endOffset);
+      const dayLen = Math.max(1, endOffset - startOffset + 1);
+      const dateRangeStr = startIso === endIso ? fmtDm(startIso) : `${fmtDm(startIso)} → ${fmtDm(endIso)}`;
+      const isCurrent = isMatchedLive && (startOffset <= 0 && endOffset >= 0);
+      const unitPrefix = tierId === 't1_ultra' || tierId === 't2_sprint'
+        ? `Ngày ${i + 1}`
+        : (tierId === 't3_month' ? `Mốc ${i + 1}` : (tierId === 't4_twomonth' ? `Chặng ${i + 1}` : `Giai đoạn ${i + 1}`));
+      const badgeLabel = `${unitPrefix} (${dateRangeStr}${dayLen > 1 ? ` · ${dayLen} ngày` : ''})${isCurrent ? ' · HIỆN TẠI' : ''}`;
+
+      const tasks = src.tasks.map((t) => ({ ...t }));
+      // Inject dynamic weak-part surgical task on the active/first step when diagnostic data exists!
+      if (i === 0 && diag && diag.weakestPart) {
+        tasks.push({
+          id: `${tierId}_weak_p${diag.weakestPart.part}`,
+          label: `Vá ngay điểm yếu nhất hiện tại: Part ${diag.weakestPart.part} (đang đúng ${diag.weakestPart.pct}%)`,
+          action: `ETS.launchTestPractice('T01', { part: ${diag.weakestPart.part} })`
+        });
+      }
+
+      builtSteps.push({
+        stepNum: i + 1,
+        phase: src.phase,
+        title: src.title,
+        tip: src.tip,
+        badgeLabel,
+        dateRangeStr,
+        dayLen,
+        isCurrent,
+        tasks
+      });
+    }
+
+    const endPlanIso = addIso(startBase, Math.max(0, spanDays - 1));
+    return {
+      tierMeta,
+      isMatchedLive,
+      spanDays,
+      startDateLabel: fmtDm(startBase),
+      endDateLabel: isMatchedLive ? cdInfo.examShort : fmtDm(endPlanIso),
+      steps: builtSteps
+    };
+  }
 
   let spSes = null;
   let blitzTimer = null;
@@ -13759,6 +14354,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     ETS.registerTransientReset(() => {
       clearSprintTimers();
       spSes = null;
+      sprintPreviewTierId = null;
     });
   }
 
@@ -13839,11 +14435,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
   }
 
   function getDaysUntilExam() {
-    const examStr = (state.daily && state.daily.examDate) || '2026-11-30';
-    const target = new Date(examStr + 'T08:00:00');
-    const now = new Date();
-    const diff = Math.ceil((target.getTime() - now.getTime()) / 86400000);
-    return { examStr, daysLeft: Math.max(0, diff) };
+    return ETS.getExamCountdownInfo(state.daily);
   }
 
   function toggleSprintTask(taskId) {
@@ -14100,45 +14692,87 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     }
   }
 
-  // ===================== RENDER SPRINT HUB =====================
+  // ===================== RENDER SPRINT HUB (ADAPTIVE COUNTDOWN) =====================
   function renderSprintHub() {
     clearSprintTimers();
     const root = document.getElementById('appContent');
-    const { examStr, daysLeft } = getDaysUntilExam();
+    const cd = getDaysUntilExam();
+    const targetScore = Number(state.daily && state.daily.targetScore) || 750;
     const diag = computeDiagnosticStats();
     const ppDone = Object.keys((state.sprint && state.sprint.paraphraseMastered) || {}).length;
-    const allTaskIds = SPRINT_DAYS.flatMap((d) => d.tasks.map((t) => t.id));
+    const activeTierId = (sprintPreviewTierId && (ETS.SPRINT_TIER_DEFS || []).some((t) => t.id === sprintPreviewTierId))
+      ? sprintPreviewTierId
+      : cd.tier.id;
+    const plan = buildAdaptiveSprintPlan(activeTierId, cd, targetScore, diag);
+    const strat = getScoreBandStrategy(targetScore, cd.daysLeft);
+    const allTaskIds = plan.steps.flatMap((s) => s.tasks.map((t) => t.id));
     const completedCnt = allTaskIds.filter((id) => (state.sprint && state.sprint.completedTasks || {})[id]).length;
-    const todayDm = (() => {
-      const d = new Date();
-      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-    })();
+    const isPreviewMode = activeTierId !== cd.tier.id;
+
+    const showPhaseHeaders = plan.tierMeta.id !== 't5_long';
+    let lastPhase = '';
+    const roadmapHtml = plan.steps.map((d) => {
+      const phaseBar = (showPhaseHeaders && d.phase !== lastPhase)
+        ? `<div class="sprint-phase-hdr"><span>${icon('layers')} ${esc(d.phase)}</span></div>`
+        : '';
+      lastPhase = d.phase;
+      const doneInDay = d.tasks.filter((t) => (state.sprint && state.sprint.completedTasks || {})[t.id]).length;
+      const allDone = doneInDay === d.tasks.length;
+      return `${phaseBar}
+        <div class="card sprint-day-card ${d.isCurrent ? 'is-today' : ''} ${allDone ? 'is-done' : ''}">
+          <div class="sprint-day-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge ${d.isCurrent ? 'badge-danger' : (allDone ? 'badge-success' : 'badge-primary')}">
+                ${esc(d.badgeLabel)}
+              </span>
+              <strong style="font-size:0.96rem;">${esc(d.title)}</strong>
+            </div>
+            <span style="font-size:0.78rem;font-weight:700;color:${allDone ? 'var(--success)' : 'var(--ink-subtle)'};">${doneInDay}/${d.tasks.length} hoàn thành</span>
+          </div>
+          <div class="sprint-day-tip">${icon('lightbulb')} <strong>Chiến thuật cốt lõi:</strong> ${esc(d.tip)}</div>
+          <div class="sprint-task-list">
+            ${d.tasks.map((t) => {
+              const chk = !!((state.sprint && state.sprint.completedTasks || {})[t.id]);
+              return `
+                <div class="sprint-task-row ${chk ? 'done' : ''}">
+                  <label style="display:flex;align-items:center;gap:9px;cursor:pointer;flex:1;min-width:0;">
+                    <input type="checkbox" ${chk ? 'checked' : ''} onchange="ETS.toggleSprintTask('${escJsStr(t.id)}')" style="width:17px;height:17px;accent-color:var(--success);flex-shrink:0;">
+                    <span style="font-size:0.87rem;font-weight:600;${chk ? 'text-decoration:line-through;color:var(--ink-subtle);' : ''}">${esc(t.label)}</span>
+                  </label>
+                  <button type="button" class="btn btn-xs ${chk ? '' : 'btn-soft'}" onclick="${t.action}">Làm ngay →</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
 
     root.innerHTML = `
       <div class="sprint-hero card">
         <div class="sprint-hero-main">
           <div>
-            <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;">
-              <span class="badge badge-danger" style="font-size:0.78rem;padding:4px 10px;">${icon('zap')} CHIẾN DỊCH NƯỚC RÚT NGÀY THI ${esc(examStr)}</span>
-              <span class="badge badge-primary">Phương pháp 80/20 · Santa TOEIC &amp; Hackers</span>
+            <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="badge badge-${esc(plan.tierMeta.tone)}" style="font-size:0.78rem;padding:4px 10px;">${icon('zap')} ${esc(plan.tierMeta.heroTag)} · ${esc(plan.tierMeta.rangeLabel)}</span>
+              <span class="badge badge-primary">${esc(strat.bandLabel)}</span>
             </div>
-            <h2 style="margin:0 0 6px;font-size:clamp(1.3rem, 2.3vw, 1.7rem);font-weight:900;letter-spacing:-.02em;">
-              Trung Tâm Ôn Cấp Tốc 12 Ngày Cuối (Mục tiêu ${state.daily?.targetScore || 750}+ Điểm)
+            <h2 style="margin:0 0 6px;font-size:clamp(1.26rem, 2.25vw, 1.68rem);font-weight:900;letter-spacing:-.02em;">
+              Lộ Trình ${esc(plan.tierMeta.fullName)} · Mục Tiêu ${targetScore}+
             </h2>
             <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;max-width:740px;">
-              Tập trung đúng 80% trọng số điểm số dễ tăng nhanh nhất trong 12 ngày: <strong>Phản xạ Part 5 dưới 20 giây</strong>, <strong>Loại bẫy Part 2</strong>, và <strong>60 cặp Paraphrase đồng nghĩa kinh điển của Part 3 · 4 · 7</strong>.
+              ${esc(plan.tierMeta.desc)}
             </p>
           </div>
-          <div class="sprint-countdown-box" onclick="ETS.openGoalSettingsModal()" title="Bấm để chỉnh ngày thi hoặc điểm mục tiêu">
-            <div style="font-size:0.73rem;font-weight:800;color:var(--danger);text-transform:uppercase;letter-spacing:.06em;">Đếm ngược giờ G</div>
-            <div style="font-size:2.2rem;font-weight:900;line-height:1.05;color:var(--ink);margin:2px 0;">${daysLeft} <span style="font-size:0.95rem;font-weight:800;">ngày</span></div>
-            <div style="font-size:0.78rem;color:var(--ink-muted);">Ngày thi: <strong>${esc(examStr)}</strong> ${icon('edit')}</div>
+          <div class="sprint-countdown-box" id="sprintCountdownBox" onclick="ETS.openGoalSettingsModal()" title="Bấm để chỉnh ngày thi hoặc điểm mục tiêu">
+            <div style="font-size:0.73rem;font-weight:800;color:var(--${cd.isPast || cd.daysLeft <= 7 ? 'danger' : 'primary'});text-transform:uppercase;letter-spacing:.06em;">${cd.isPast ? 'Ngày thi đã qua' : (cd.isExamDay ? 'Hôm nay là ngày thi!' : 'Đếm ngược giờ G')}</div>
+            <div class="sprint-cd-big" style="font-size:2.2rem;font-weight:900;line-height:1.05;color:var(--ink);margin:2px 0;">${cd.daysLeft} <span style="font-size:0.95rem;font-weight:800;">ngày</span></div>
+            <div style="font-size:0.78rem;color:var(--ink-muted);">Ngày thi: <strong>${esc(cd.examFull)}</strong> ${icon('edit')}</div>
           </div>
         </div>
 
         <div class="kpi-grid" style="margin-top:14px;">
           <div class="sprint-stat-pill">
-            <span style="font-size:0.76rem;color:var(--ink-subtle);font-weight:700;">Tiến độ Lộ trình 12 ngày</span>
+            <span style="font-size:0.76rem;color:var(--ink-subtle);font-weight:700;">Tiến độ ${esc(plan.tierMeta.shortName)}</span>
             <strong style="font-size:1.2rem;color:var(--primary);">${completedCnt}/${allTaskIds.length} nhiệm vụ</strong>
           </div>
           <div class="sprint-stat-pill">
@@ -14157,6 +14791,13 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
           </div>
         </div>
       </div>
+
+      ${cd.isPast ? `
+        <div class="sprint-alert-banner">
+          <div>${icon('alert')} <strong>Mốc ngày thi đã lưu (${esc(cd.examFull)}) đã qua!</strong> Hãy chọn ngày thi mục tiêu mới để hệ thống tự động chia lại toàn bộ lộ trình theo số ngày đếm ngược thực tế của bạn.</div>
+          <button type="button" class="btn btn-xs btn-primary" onclick="ETS.openGoalSettingsModal()">${icon('calendar')} Chọn ngày thi mới</button>
+        </div>
+      ` : ''}
 
       <!-- 4 Interactive High-Yield Crash-Course Modes -->
       <h3 style="margin:18px 0 10px;display:flex;align-items:center;gap:8px;font-size:1.08rem;">
@@ -14235,44 +14876,43 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
         </div>
       ` : ''}
 
-      <!-- 12-Day Actionable Roadmap (18/11 -> 30/11) -->
-      <h3 style="margin:20px 0 10px;display:flex;align-items:center;gap:8px;font-size:1.08rem;">
-        ${icon('calendar')} Lộ Trình Tác Chiến Từng Ngày (18/11 → 30/11)
-      </h3>
-      <div class="sprint-roadmap-list">
-        ${SPRINT_DAYS.map((d) => {
-          const isToday = d.date === todayDm;
-          const doneInDay = d.tasks.filter((t) => (state.sprint && state.sprint.completedTasks || {})[t.id]).length;
-          const allDone = doneInDay === d.tasks.length;
+      <!-- Adaptive Multi-Tier Countdown Roadmap -->
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 4px;">
+        <h3 style="margin:0;display:flex;align-items:center;gap:8px;font-size:1.08rem;">
+          ${icon('calendar')} Lộ Trình Tác Chiến: ${esc(plan.tierMeta.shortName)} (${esc(plan.startDateLabel)} → ${esc(plan.endDateLabel)} · ${plan.spanDays} ngày)
+        </h3>
+        <button type="button" class="btn btn-xs btn-soft" onclick="ETS.openGoalSettingsModal()">${icon('sliders')} Đổi ngày thi / mục tiêu</button>
+      </div>
+
+      <div class="sprint-tier-bar" id="sprintTierBar" role="tablist" aria-label="Chọn khoảng thời gian đếm ngược">
+        ${(ETS.SPRINT_TIER_DEFS || []).map((t) => {
+          const isAct = t.id === activeTierId;
+          const isMatch = t.id === cd.tier.id;
           return `
-            <div class="card sprint-day-card ${isToday ? 'is-today' : ''} ${allDone ? 'is-done' : ''}">
-              <div class="sprint-day-head">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="badge ${isToday ? 'badge-danger' : (allDone ? 'badge-success' : 'badge-primary')}">
-                    Ngày ${d.day} (${d.date})${isToday ? ' · HÔM NAY' : ''}
-                  </span>
-                  <strong style="font-size:0.98rem;">${esc(d.title)}</strong>
-                </div>
-                <span style="font-size:0.78rem;font-weight:700;color:${allDone ? 'var(--success)' : 'var(--ink-subtle)'};">${doneInDay}/${d.tasks.length} hoàn thành</span>
+            <button type="button" role="tab" class="sprint-tier-pill ${isAct ? 'active' : ''} ${isMatch ? 'is-matched' : ''}" data-tier-id="${t.id}" onclick="ETS.setSprintPreviewTier('${t.id}')">
+              <div class="sprint-tier-range">
+                <span>${esc(t.rangeLabel)}</span>
+                ${isMatch ? '<span class="badge badge-success" style="font-size:0.64rem;padding:1px 6px;">Khớp lịch</span>' : ''}
               </div>
-              <div class="sprint-day-tip">${icon('lightbulb')} <strong>Chiến thuật cốt lõi:</strong> ${esc(d.tip)}</div>
-              <div class="sprint-task-list">
-                ${d.tasks.map((t) => {
-                  const chk = !!((state.sprint && state.sprint.completedTasks || {})[t.id]);
-                  return `
-                    <div class="sprint-task-row ${chk ? 'done' : ''}">
-                      <label style="display:flex;align-items:center;gap:9px;cursor:pointer;flex:1;min-width:0;">
-                        <input type="checkbox" ${chk ? 'checked' : ''} onchange="ETS.toggleSprintTask('${t.id}')" style="width:17px;height:17px;accent-color:var(--success);flex-shrink:0;">
-                        <span style="font-size:0.88rem;font-weight:600;${chk ? 'text-decoration:line-through;color:var(--ink-subtle);' : ''}">${esc(t.label)}</span>
-                      </label>
-                      <button type="button" class="btn btn-xs ${chk ? '' : 'btn-soft'}" onclick="${t.action}">Làm ngay →</button>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
+              <div class="sprint-tier-name">${esc(t.shortName)}</div>
+            </button>
           `;
         }).join('')}
+      </div>
+
+      ${isPreviewMode ? `
+        <div class="sprint-alert-banner" style="background:var(--primary-soft);border-color:var(--primary);">
+          <div>${icon('eye')} Bạn đang xem trước gói <strong>${esc(plan.tierMeta.fullName)}</strong>. Lịch thi thực tế của bạn (<strong>${esc(cd.examFull)}</strong> · còn <strong>${cd.daysLeft} ngày</strong>) đang khớp gói <strong>${esc(cd.tier.shortName)}</strong>.</div>
+          <button type="button" class="btn btn-xs btn-primary" onclick="ETS.setSprintPreviewTier(null)">Về gói khớp lịch thi →</button>
+        </div>
+      ` : ''}
+
+      <div class="sprint-strategy-strip">
+        ${icon('target')} <strong>Chiến lược cá nhân hóa (${esc(strat.bandLabel)}):</strong> ${strat.advice}
+      </div>
+
+      <div class="sprint-roadmap-list" id="sprintRoadmapList">
+        ${roadmapHtml}
       </div>
     `;
   }
@@ -14307,7 +14947,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
           </div>
           <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="ETS.startSprintDrill('${spSes.mode === 'pp_card' ? 'paraphrase' : (spSes.mode === 'pp_quiz' ? 'paraphrase_quiz' : spSes.mode)}')">${icon('refresh')} Luyện Tiếp Lượt Mới</button>
-            <button class="btn" onclick="ETS.navigate('sprint')">← Về Trung Tâm Cấp Tốc 30/11</button>
+            <button class="btn" onclick="ETS.navigate('sprint')">← Về Trung Tâm Lộ Trình Thi</button>
           </div>
         </div>
       `;
@@ -14318,7 +14958,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
     const total = spSes.items.length;
     const headBar = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-        <button class="btn btn-xs" onclick="ETS.navigate('sprint')">← Về Cấp Tốc 30/11</button>
+        <button class="btn btn-xs" onclick="ETS.navigate('sprint')">← Về Lộ Trình Thi</button>
         <strong style="font-size:0.9333rem;">${esc(spSes.title)}</strong>
         <span class="badge badge-primary">Câu ${spSes.idx + 1}/${total} · Đúng ${spSes.rightCount}</span>
       </div>
@@ -14503,6 +15143,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
   Object.assign(ETS, {
     PARAPHRASE_BANK,
     toggleSprintTask,
+    setSprintPreviewTier,
     startSprintDrill,
     answerSprintItem,
     flipPpCard,
@@ -14690,7 +15331,7 @@ window.ETS = Object.assign(window.ETS || {}, (function () {
           <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">Chọn <strong>Luyện Tập Sâu</strong> (Khóa đáp án xem công thức, dẫn chứng &amp; giải thích ngay) hoặc <strong>Thi Thật 120p</strong> (Khóa chuyển câu phần Nghe theo đúng 54 track audio, mở tự do phần Đọc Q101–200).</p>
         </div>
         <div class="test-hub-cta-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-sm" onclick="ETS.navigate('sprint')">${icon('zap')} Cấp Tốc 30/11</button>
+          <button class="btn btn-sm" onclick="ETS.navigate('sprint')">${icon('zap')} Lộ Trình Thi</button>
           <button class="btn btn-sm" onclick="ETS.navigate('paper-exam')">${icon('printer')} Thi Giấy (A4)</button>
           <button class="btn btn-sm btn-soft" onclick="ETS.navigate('omr-scan')">${icon('scan')} Chấm OMR</button>
         </div>
